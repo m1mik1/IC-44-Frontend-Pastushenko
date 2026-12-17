@@ -1,0 +1,47 @@
+.lab-layout{--size:100%}
+.adjust{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#e8ede1;border:1px solid #d5dacd;position:sticky;top:8px;z-index:1;padding:13px 20px;border-radius:12px}
+.adjust label{font-size:.92rem;font-weight:730}
+.adjust output{display:inline-block;color:var(--accent);min-width:50px;margin-left:6px}
+.adjust input{flex:1;accent-color:var(--ink);padding:0;cursor:ew-resize}
+.adjust button{min-height:36px;padding:8px 13px;font-size:.85rem}
+.adjust nav{margin-left:auto}
+.layout-section{margin-top:42px;scroll-margin-top:82px}
+.layout-section + .layout-section{border-top:1px solid var(--line);padding-top:35px}
+.layout-section .dim{max-width:76ch}
+.example{margin:27px 0}
+.example h3{display:flex;align-items:center;justify-content:space-between;font-size:1.13rem;margin-bottom:10px}
+.example h3 span{font:740 .88rem Manrope,sans-serif;color:var(--muted)}
+.viewport{padding:16px;border:1px solid var(--line);border-radius:11px;background:radial-gradient(#bed0be .85px,transparent 1px) 0 0/14px 14px,#eef0e7}
+.demo,.flex-demo{width:var(--size);overflow:auto;border-radius:5px}
+.fixed{width:650px}
+.fluid{width:100%}
+.yellow{background:#ffcf35}
+.blue{background:#315edc;color:white}
+.red{background:#ef5151;color:#2d1010}
+.white{background:white}
+.layout-table{border-collapse:collapse;table-layout:fixed}
+.layout-table td,.floats :is(.yellow,.red,.blue,.white){text-align:center;padding:11px 1px;font-weight:800;border:2px solid #20312d}
+.floats{overflow:hidden}
+.floats .side{float:left;width:25%;min-height:183px}
+.floats .right{float:right;width:75%}
+.floats .row{display:flex}
+.floats .row>*{flex:1;min-height:132px}
+.floats .row .red{margin:28px 8% 0}
+.floats .footer{clear:both}
+#flex .viewport{margin-top:24px;padding:0;border:0;background:transparent}
+.flex-demo{display:flex;gap:16px;flex-wrap:wrap}
+.flex-demo article{flex:1 1 198px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.flex-demo img{width:100%;height:auto;aspect-ratio:1.88;object-fit:cover}
+.flex-demo article>div{padding:18px}
+.flex-demo h3{font-size:clamp(1.05rem,1.8vw,1.4rem)}
+.flex-demo .dim{font-size:.92rem;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:720px){
+  .adjust{gap:7px 12px;padding:12px;top:0}
+  .adjust nav{display:none}
+  .adjust label{flex-basis:100%}
+  .layout-section{scroll-margin-top:100px;margin-top:26px}
+  .viewport{padding:8px}
+  .demo{font-size:.85rem}
+  .flex-demo article>div{padding:12px}
+  .flex-demo article p{overflow-wrap:anywhere}
+}
