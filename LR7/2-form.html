@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зворотний зв’язок · Полиця читача</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../appWEB/style.css">
+  <link rel="stylesheet" href="CSS/style.css">
+  <script defer src="JS/2-form.js"></script>
+  <script defer src="../assets/nav.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до змісту</a>
+  <header class="top wrap">
+    <a class="brand" href="../index.html">Полиця читача</a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="../index.html">Головна</a>
+      <a href="../appWEB/index.html">Каталог</a>
+      <a href="../LR7/index.html">Галерея</a>
+      <a href="../LR7/2-form.html" aria-current="page">Відгук</a>
+      <a href="../appRECORD/index.html">Звіти</a>
+      <a href="../INDEPENDENT/index.html">Резюме</a>
+    </nav>
+    
+    <button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap contact">
+    <section>
+      <p class="eyebrow">Книжкова графіка · Відгук</p>
+      <h1>Яку книжку нам проілюструвати?</h1>
+      <p class="dim">Напишіть назву, автора та сцену, яку хочете побачити в наступній серії.</p>
+      <img src="../assets/more-small.webp" alt="Вітрильник у відкритому морі">
+    </section>
+    <form class="feedback-form" autocomplete="off">
+      <label>Email
+        <input type="email" name="email" autofocus placeholder="reader@example.org">
+      </label>
+      <label>Message
+        <textarea name="message" rows="8" placeholder="Моя пропозиція…"></textarea>
+      </label>
+      <div class="flow">
+        <button type="submit">Submit</button>
+        <output role="status"></output>
+      </div>
+      <small>Навчальна форма. Після підтвердження дані виводяться лише в консоль браузера.</small>
+    </form>
+  </main>
+  <footer class="wrap"><a href="index.html">← До галереї</a><a href="../appRECORD/lab7.html">Звіт до роботи №7</a></footer>
+</body>
+</html>
