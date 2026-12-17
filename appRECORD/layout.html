@@ -1,2 +1,84 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ЛР 3</title><link rel="stylesheet" href="../appWEB/style.css"></head><body><main><h1>Варіанти верстки</h1><h2>Таблична, варіант 2</h2><h3>Фіксована</h3><div class="demo"><table class="layout-table fixed"><tr><td class="yellow" colspan="3">1</td></tr><tr><td class="blue" rowspan="2">2</td><td class="red" colspan="2">Блок</td></tr><tr><td class="white">3</td><td class="blue">4</td></tr><tr><td class="yellow" colspan="3">5</td></tr></table></div><h3>Гумова</h3><div class="demo"><table class="layout-table fluid"><tr><td class="yellow" colspan="3">1</td></tr><tr><td class="blue" rowspan="2">2</td><td class="red" colspan="2">Блок</td></tr><tr><td class="white">3</td><td class="blue">4</td></tr><tr><td class="yellow" colspan="3">5</td></tr></table></div><h2>Блокова, варіант 3</h2><h3>Фіксована</h3><div class="demo"><div class="floats fixed"><div class="yellow">1</div><div class="blue side">2</div><div class="right"><div class="red">Блок</div><div class="row"><div class="white">3<div class="red"> </div></div><div class="blue">4</div></div></div><div class="yellow footer">5</div></div></div><h3>Гумова</h3><div class="demo"><div class="floats fluid"><div class="yellow">1</div><div class="blue side">2</div><div class="right"><div class="red">Блок</div><div class="row"><div class="white">3<div class="red"> </div></div><div class="blue">4</div></div></div><div class="yellow footer">5</div></div></div><h2>Flexbox · варіант 2</h2><h3>Професія Java-розробник</h3><div class="flex-demo"><article><h3>Основи Java</h3><p>Практичні заняття та власний проєкт.</p></article><article><h3>Об’єктне програмування</h3><p>Практичні заняття та власний проєкт.</p></article><article><h3>Вебзастосунки</h3><p>Практичні заняття та власний проєкт.</p></article><article><h3>Бази даних</h3><p>Практичні заняття та власний проєкт.</p></article></div><a href="index.html">Звіт</a></main><style> .demo{margin:1rem 0;overflow:auto}.fixed{width:650px}.fluid{width:100%}.yellow{background:#ffcf35}.blue{background:#315edc;color:white}.red{background:#ef5151}.white{background:white}.demo td,.demo div{padding:12px}.layout-table td{border:2px solid #222}.floats{overflow:hidden}.side{float:left;width:25%;min-height:240px}.right{float:right;width:75%}.row{display:flex;gap:8px}.row>*{flex:1}.footer{clear:both}.flex-demo{display:flex;gap:12px;flex-wrap:wrap}.flex-demo article{flex:1 1 150px;background:#fff;padding:16px;border:1px solid #aaa}</style></body></html>
+<html lang="uk" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛР №3 · Верстка · Полиця читача</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../appWEB/style.css">
+  <link rel="stylesheet" href="../appRECORD/layout.css">
+  <script defer src="../assets/nav.js"></script>
+  <script defer src="../appRECORD/layout.js"></script>
+  
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до змісту</a>
+  <header class="top wrap">
+    <a class="brand" href="../index.html">Полиця читача</a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="../index.html">Головна</a>
+      <a href="../appWEB/index.html">Каталог</a>
+      <a href="../LR7/index.html">Галерея</a>
+      <a href="../LR7/2-form.html">Відгук</a>
+      <a href="../appRECORD/index.html" aria-current="page">Звіти</a>
+      <a href="../INDEPENDENT/index.html">Резюме</a>
+    </nav>
+    
+    <button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+  <main class="wrap lab-layout" id="main">
+  <div class="lead">
+    <div><p class="eyebrow">Лабораторна робота №3</p><h1>Варіанти верстки</h1></div>
+    <a class="button ghost" href="index.html#lab3">До звіту №3 →</a>
+  </div>
+  <div class="adjust">
+    <label for="width">Ширина контейнера <output for="width" id="width-value">100%</output></label>
+    <input id="width" type="range" min="40" max="100" step="5" value="100">
+    <button class="ghost" id="reset">Скинути</button>
+    <nav class="tools" aria-label="Види верстки"><a href="#table">Таблиця</a><a href="#float">Float</a><a href="#flex">Flexbox</a></nav>
+  </div>
+  <section id="table" class="layout-section">
+    <p class="eyebrow">01 · Варіант 2</p><h2>Таблична верстка</h2>
+    <p class="dim">Змініть ширину повзунком. Фіксована таблиця зберігає розмір, а гумова займає всю доступну ширину.</p>
+    <div class="example">
+          <h3>Фіксована<span>650 px</span></h3>
+          <div class="viewport">
+            <div class="demo" tabindex="0" role="region" aria-label="Фіксована верстка"><table class="layout-table fixed"><tr><td class="yellow" colspan="3">1</td></tr><tr><td class="blue" rowspan="2">2</td><td class="red" colspan="2">Блок</td></tr><tr><td class="white">3</td><td class="blue">4</td></tr><tr><td class="yellow" colspan="3">5</td></tr></table></div>
+          </div>
+        </div><div class="example">
+          <h3>Гумова<span>100%</span></h3>
+          <div class="viewport">
+            <div class="demo" tabindex="0" role="region" aria-label="Гумова верстка"><table class="layout-table fluid"><tr><td class="yellow" colspan="3">1</td></tr><tr><td class="blue" rowspan="2">2</td><td class="red" colspan="2">Блок</td></tr><tr><td class="white">3</td><td class="blue">4</td></tr><tr><td class="yellow" colspan="3">5</td></tr></table></div>
+          </div>
+        </div>
+  </section>
+  <section id="float" class="layout-section">
+    <p class="eyebrow">02 · Варіант 3</p><h2>Блокова верстка</h2>
+    <p class="dim">Лівий блок займає чверть рядка. Властивість float притискає колонки до країв, а clear переносить нижній блок під обидві колонки.</p>
+    <div class="example">
+          <h3>Фіксована<span>650 px</span></h3>
+          <div class="viewport">
+            <div class="demo" tabindex="0" role="region" aria-label="Фіксована верстка"><div class="floats fixed"><div class="yellow">1</div><div class="blue side">2</div><div class="right"><div class="red">Блок</div><div class="row"><div class="white">3<div class="red"> </div></div><div class="blue">4</div></div></div><div class="yellow footer">5</div></div></div>
+          </div>
+        </div><div class="example">
+          <h3>Гумова<span>100%</span></h3>
+          <div class="viewport">
+            <div class="demo" tabindex="0" role="region" aria-label="Гумова верстка"><div class="floats fluid"><div class="yellow">1</div><div class="blue side">2</div><div class="right"><div class="red">Блок</div><div class="row"><div class="white">3<div class="red"> </div></div><div class="blue">4</div></div></div><div class="yellow footer">5</div></div></div>
+          </div>
+        </div>
+  </section>
+  <section id="flex" class="layout-section">
+    <p class="eyebrow">03 · Flexbox · Варіант 2</p><h2>Професія Java-розробника</h2>
+    <p class="dim">Коли місця замало, картки переносяться на наступний рядок завдяки flex-wrap.</p>
+    <div class="viewport"><div class="flex-demo"><article><img src="../assets/misto-small.webp" alt="Вечірнє місто над Дніпром у променях сонця" width="720" height="480"><div><p class="eyebrow">Модуль 01</p><h3>Основи Java</h3><p class="dim">Умови, цикли й масиви для пошуку в каталозі.</p></div></article>
+<article><img src="../assets/tyhrolovy-small.webp" alt="Тигр серед густих заростей тайги" width="720" height="480"><div><p class="eyebrow">Модуль 02</p><h3>Об’єктне програмування</h3><p class="dim">Класи для опису книжки, читача й замовлення.</p></div></article>
+<article><img src="../assets/lisova-small.webp" alt="Місяць і вербові гілки над лісовим озером" width="720" height="480"><div><p class="eyebrow">Модуль 03</p><h3>Вебзастосунки</h3><p class="dim">Маршрути для перегляду видань і запитів.</p></div></article>
+<article><img src="../assets/intermezzo-small.webp" alt="Сонце над хвилями золотого збіжжя" width="720" height="480"><div><p class="eyebrow">Модуль 04</p><h3>Бази даних</h3><p class="dim">Таблиці для обліку книжок та їх видачі.</p></div></article></div></div>
+  </section>
+  </main>
+  <footer class="wrap"><span>Ростислав Пастушенко · ІС-44 <span class="sep">/</span> КПІ ім. Ігоря Сікорського</span>
+  <a href="../appWEB/about.html">Про клуб</a><a href="../appRECORD/index.html">Звіти №1–7</a><a href="#top">Угору ↑</a></footer>
+</body>
+</html>

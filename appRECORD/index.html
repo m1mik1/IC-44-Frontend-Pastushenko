@@ -1,136 +1,2045 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Звіти</title><link rel="stylesheet" href="../appWEB/style.css"></head><body><main><h1>Звіти з лабораторних робіт</h1><p>Пастушенко Ростислав · ІС-44 · Варіант 2</p><a href="../index.html">До проєкту</a><section id="lab1"><img src="lab1.png" alt="Візуалізація HTML-фрагмента"><p>Візуалізація HTML-фрагмента.</p><h2>ЛР №1. Теги та атрибути HTML-документа</h2><p>Реалізовано каталог книжкового клубу. HTML містить семантичні заголовки, зображення з alt, таблицю з caption, списки ul та ol, форму GET, посилання на опис предметної області. Користувач обирає книгу та переходить до попереднього перегляду.</p><p>Вибір «Тигролови» передає book=Тигролови у параметрі URL.</p><details><summary>appWEB/index.html</summary><pre>&lt;!doctype html&gt;
-&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Полиця читача&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;a href=&quot;index.html&quot;&gt;Полиця читача&lt;/a&gt;&lt;button class=&quot;burger&quot; aria-label=&quot;Меню&quot; onclick=&quot;document.querySelector(&#x27;nav&#x27;).classList.toggle(&#x27;open&#x27;)&quot;&gt;☰&lt;/button&gt;&lt;nav&gt;&lt;a href=&quot;index.html&quot;&gt;Каталог&lt;/a&gt;&lt;a href=&quot;about.html&quot;&gt;Про застосунок&lt;/a&gt;&lt;a href=&quot;../LR/index.html&quot;&gt;JS&lt;/a&gt;&lt;a href=&quot;../index.html&quot;&gt;До проєкту&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;main&gt;&lt;h1&gt;Полиця читача&lt;/h1&gt;&lt;p&gt;Каталог студентського книжкового клубу&lt;/p&gt;&lt;div class=&quot;cards&quot;&gt;&lt;article class=&quot;card&quot;&gt;&lt;img src=&quot;book0.png&quot; width=&quot;180&quot; alt=&quot;Обкладинка Місто&quot;&gt;&lt;h3&gt;Місто&lt;/h3&gt;&lt;p&gt;Валер’ян Підмогильний&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;card&quot;&gt;&lt;img src=&quot;book1.png&quot; width=&quot;180&quot; alt=&quot;Обкладинка Тигролови&quot;&gt;&lt;h3&gt;Тигролови&lt;/h3&gt;&lt;p&gt;Іван Багряний&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;card&quot;&gt;&lt;img src=&quot;book2.png&quot; width=&quot;180&quot; alt=&quot;Обкладинка Лісова пісня&quot;&gt;&lt;h3&gt;Лісова пісня&lt;/h3&gt;&lt;p&gt;Леся Українка&lt;/p&gt;&lt;/article&gt;&lt;/div&gt;&lt;h2 id=&quot;catalog&quot;&gt;Каталог&lt;/h2&gt;&lt;table&gt;&lt;caption&gt;Доступні примірники&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Назва&lt;/th&gt;&lt;th&gt;Автор&lt;/th&gt;&lt;th&gt;Кількість&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Місто&lt;/td&gt;&lt;td&gt;Валер’ян Підмогильний&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Тигролови&lt;/td&gt;&lt;td&gt;Іван Багряний&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Лісова пісня&lt;/td&gt;&lt;td&gt;Леся Українка&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;h2&gt;Правила клубу&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Читання до 14 днів&lt;ul&gt;&lt;li&gt;Повернення в читальну залу&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;Дбайливе ставлення до книжок&lt;/li&gt;&lt;/ul&gt;&lt;ol&gt;&lt;li&gt;Перегляньте каталог&lt;/li&gt;&lt;li&gt;Виберіть книгу&lt;/li&gt;&lt;li&gt;Надішліть запит&lt;/li&gt;&lt;/ol&gt;&lt;form action=&quot;request.html&quot; method=&quot;get&quot;&gt;&lt;label&gt;Книга &lt;select name=&quot;book&quot;&gt;&lt;option&gt;Місто&lt;/option&gt;&lt;option&gt;Тигролови&lt;/option&gt;&lt;option&gt;Лісова пісня&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;button&gt;Переглянути запит&lt;/button&gt;&lt;/form&gt;&lt;form id=&quot;login&quot;&gt;&lt;h2&gt;Авторизація&lt;/h2&gt;&lt;label&gt;Логін &lt;input required name=&quot;user&quot;&gt;&lt;/label&gt;&lt;label&gt;Пароль &lt;input required type=&quot;password&quot; name=&quot;password&quot; minlength=&quot;6&quot;&gt;&lt;/label&gt;&lt;button&gt;Увійти&lt;/button&gt;&lt;output id=&quot;status&quot;&gt;&lt;/output&gt;&lt;/form&gt;&lt;/main&gt;&lt;footer&gt;Студентський книжковий клуб · 2026&lt;/footer&gt;&lt;script&gt;document.querySelector(&quot;#login&quot;).addEventListener(&quot;submit&quot;,e=&gt;{e.preventDefault();const data=new FormData(e.target);document.querySelector(&quot;#status&quot;).textContent=data.get(&quot;user&quot;)===&quot;User1&quot;&amp;&amp;data.get(&quot;password&quot;)===&quot;book123&quot;?&quot;Вхід успішний (демо)&quot;:&quot;Невірні дані&quot;;});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</pre></details><details><summary>appWEB/about.html</summary><pre>&lt;!doctype html&gt;
-&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Опис&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;a href=&quot;index.html&quot;&gt;Полиця читача&lt;/a&gt;&lt;button class=&quot;burger&quot; aria-label=&quot;Меню&quot; onclick=&quot;document.querySelector(&#x27;nav&#x27;).classList.toggle(&#x27;open&#x27;)&quot;&gt;☰&lt;/button&gt;&lt;nav&gt;&lt;a href=&quot;index.html&quot;&gt;Каталог&lt;/a&gt;&lt;a href=&quot;about.html&quot;&gt;Про застосунок&lt;/a&gt;&lt;a href=&quot;../LR/index.html&quot;&gt;JS&lt;/a&gt;&lt;a href=&quot;../index.html&quot;&gt;До проєкту&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;main&gt;&lt;h1&gt;Предметна область&lt;/h1&gt;&lt;p&gt;Клуб надає студентам доступ до спільної полиці. Користувач переглядає доступні видання та формує запит.&lt;/p&gt;&lt;h2&gt;Бізнес-логіка&lt;/h2&gt;&lt;ol&gt;&lt;li&gt;Відкрити каталог&lt;/li&gt;&lt;li&gt;Звірити наявність&lt;/li&gt;&lt;li&gt;Вибрати видання і переглянути запит&lt;/li&gt;&lt;/ol&gt;&lt;h2&gt;Функціональні вимоги&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Каталог та вибір книги&lt;/li&gt;&lt;li&gt;Попередній перегляд запиту&lt;/li&gt;&lt;li&gt;Демонстраційна авторизація&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Нефункціональні вимоги&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Адаптивність&lt;/li&gt;&lt;li&gt;Клавіатурний доступ&lt;/li&gt;&lt;li&gt;Локальна робота без сервера&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Прототип має статичні дані; видача та збереження запитів потребують серверної частини.&lt;/p&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;</pre></details><details><summary>appWEB/request.html</summary><pre>&lt;!doctype html&gt;
-&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Запит&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;a href=&quot;index.html&quot;&gt;Полиця читача&lt;/a&gt;&lt;button class=&quot;burger&quot; aria-label=&quot;Меню&quot; onclick=&quot;document.querySelector(&#x27;nav&#x27;).classList.toggle(&#x27;open&#x27;)&quot;&gt;☰&lt;/button&gt;&lt;nav&gt;&lt;a href=&quot;index.html&quot;&gt;Каталог&lt;/a&gt;&lt;a href=&quot;about.html&quot;&gt;Про застосунок&lt;/a&gt;&lt;a href=&quot;../LR/index.html&quot;&gt;JS&lt;/a&gt;&lt;a href=&quot;../index.html&quot;&gt;До проєкту&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;main&gt;&lt;h1&gt;Попередній перегляд&lt;/h1&gt;&lt;p id=&quot;selection&quot;&gt;&lt;/p&gt;&lt;/main&gt;&lt;script&gt;const book=new URLSearchParams(location.search).get(&quot;book&quot;);document.querySelector(&quot;#selection&quot;).textContent=[&quot;Місто&quot;,&quot;Тигролови&quot;,&quot;Лісова пісня&quot;].includes(book)?&quot;Вибрано: &quot;+book:&quot;Виберіть книгу&quot;;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</pre></details></section><section id="lab2"><img src="lab2.png" alt="Візуалізація HTML-фрагмента"><p>Візуалізація HTML-фрагмента.</p><h2>ЛР №2. Каскадні таблиці стилів</h2><p>Застосовано селектори тегу, класу, ідентифікатора, сусідній h2 + p, дочірній nav > a, атрибут input[required] та універсальний *. Оформлено шрифти, колір, фон, контури, таблиці, вкладені списки та резюме.</p><p>Картки, таблиці та форма мають єдине оформлення; hover змінює позицію картки.</p><details><summary>appWEB/style.css</summary><pre>* {box-sizing: border-box}
-body {margin:0;background:#f8f5ec;color:#183c32;font:1rem/1.55 Georgia,serif}
-header,main,footer {max-width:70rem;margin:auto;padding:1.5rem}
-header {border-bottom:1px solid #b8c6b8}
-h1 {font-size:clamp(2rem,5vw,3.5rem);line-height:1.1}
-h2 + p {color:#40584e}
-a {color:#215e47} nav &gt; a {margin-right:1rem}
-.cards {display:flex;gap:1rem}
-.card {flex:1;background:white;border:1px solid #a5b6a8;padding:1rem;border-radius:8px;transition:transform .2s}
-.card:hover {transform:translateY(-3px)}
-img {max-width:100%;height:auto}
-#catalog {scroll-margin-top:1rem}
-table {width:100%;border-collapse:collapse;background:white}
-th,td {padding:.75rem;border:1px solid #c0c9bb;text-align:left}
-input,select,button {font:inherit;padding:.5rem}
-input[required] {border:1px solid #63846d}
-button {background:#215e47;color:white;border:0;border-radius:4px;cursor:pointer}
-form {padding:1rem;background:#e2e9df;margin:1rem 0}
-label {display:block;margin:.5rem 0}
-pre {background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid #ccc}
-.burger {display:none}
-@media(max-width:900px){.cards{flex-wrap:wrap}.card{flex-basis:45%}}
-@media(max-width:600px){.cards{display:block}.card{margin-bottom:1rem}.burger{display:block}nav{display:none}nav.open{display:block}nav&gt;a{display:block}header,main,footer{padding:1rem}}
-</pre></details><details><summary>INDEPENDENT/index.html</summary><pre>&lt;!doctype html&gt;
-&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Самостійні роботи&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../appWEB/style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;h1&gt;Самостійні роботи&lt;/h1&gt;&lt;h2&gt;Резюме&lt;/h2&gt;&lt;article class=&quot;card&quot;&gt;&lt;h3&gt;Ростислав Пастушенко&lt;/h3&gt;&lt;p&gt;Студент ІС-44, КПІ, ФІОТ&lt;/p&gt;&lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;JavaScript&lt;/li&gt;&lt;li&gt;Git&lt;/li&gt;&lt;/ul&gt;&lt;/article&gt;&lt;h2&gt;Самостійна робота №1&lt;/h2&gt;&lt;p&gt;Окремий протокол не надано.&lt;/p&gt;&lt;a href=&quot;../index.html&quot;&gt;До проєкту&lt;/a&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;</pre></details></section><section id="lab3"><img src="lab3.png" alt="Візуалізація HTML-фрагмента"><p>Візуалізація HTML-фрагмента.</p><h2>ЛР №3. Верстка CSS, Flexbox та адаптивність</h2><p>Для табличної верстки прийнято варіант 2, для блокової — 3, для Flexbox — 2. Фіксований контейнер має ширину 650 px, гумовий — 100%. Float формує колонки. Flexbox формує картки. Медіазапити 900 та 600 px змінюють розкладку, меню стає компактним.</p><p>На десктопі три картки в ряд, на планшеті картки переносяться, на телефоні формують одну колонку.</p><details><summary>appRECORD/layout.html</summary><pre>&lt;!doctype html&gt;
-&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;ЛР 3&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../appWEB/style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;h1&gt;Варіанти верстки&lt;/h1&gt;&lt;h2&gt;Таблична, варіант 2&lt;/h2&gt;&lt;h3&gt;Фіксована&lt;/h3&gt;&lt;div class=&quot;demo&quot;&gt;&lt;table class=&quot;layout-table fixed&quot;&gt;&lt;tr&gt;&lt;td class=&quot;yellow&quot; colspan=&quot;3&quot;&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;blue&quot; rowspan=&quot;2&quot;&gt;2&lt;/td&gt;&lt;td class=&quot;red&quot; colspan=&quot;2&quot;&gt;Блок&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;white&quot;&gt;3&lt;/td&gt;&lt;td class=&quot;blue&quot;&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;yellow&quot; colspan=&quot;3&quot;&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;h3&gt;Гумова&lt;/h3&gt;&lt;div class=&quot;demo&quot;&gt;&lt;table class=&quot;layout-table fluid&quot;&gt;&lt;tr&gt;&lt;td class=&quot;yellow&quot; colspan=&quot;3&quot;&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;blue&quot; rowspan=&quot;2&quot;&gt;2&lt;/td&gt;&lt;td class=&quot;red&quot; colspan=&quot;2&quot;&gt;Блок&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;white&quot;&gt;3&lt;/td&gt;&lt;td class=&quot;blue&quot;&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;yellow&quot; colspan=&quot;3&quot;&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;h2&gt;Блокова, варіант 3&lt;/h2&gt;&lt;h3&gt;Фіксована&lt;/h3&gt;&lt;div class=&quot;demo&quot;&gt;&lt;div class=&quot;floats fixed&quot;&gt;&lt;div class=&quot;yellow&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;blue side&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;right&quot;&gt;&lt;div class=&quot;red&quot;&gt;Блок&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;white&quot;&gt;3&lt;div class=&quot;red&quot;&gt; &lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;blue&quot;&gt;4&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;yellow footer&quot;&gt;5&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;h3&gt;Гумова&lt;/h3&gt;&lt;div class=&quot;demo&quot;&gt;&lt;div class=&quot;floats fluid&quot;&gt;&lt;div class=&quot;yellow&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;blue side&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;right&quot;&gt;&lt;div class=&quot;red&quot;&gt;Блок&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;white&quot;&gt;3&lt;div class=&quot;red&quot;&gt; &lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;blue&quot;&gt;4&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;yellow footer&quot;&gt;5&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;h2&gt;Flexbox · варіант 2&lt;/h2&gt;&lt;h3&gt;Професія Java-розробник&lt;/h3&gt;&lt;div class=&quot;flex-demo&quot;&gt;&lt;article&gt;&lt;h3&gt;Основи Java&lt;/h3&gt;&lt;p&gt;Практичні заняття та власний проєкт.&lt;/p&gt;&lt;/article&gt;&lt;article&gt;&lt;h3&gt;Об’єктне програмування&lt;/h3&gt;&lt;p&gt;Практичні заняття та власний проєкт.&lt;/p&gt;&lt;/article&gt;&lt;article&gt;&lt;h3&gt;Вебзастосунки&lt;/h3&gt;&lt;p&gt;Практичні заняття та власний проєкт.&lt;/p&gt;&lt;/article&gt;&lt;article&gt;&lt;h3&gt;Бази даних&lt;/h3&gt;&lt;p&gt;Практичні заняття та власний проєкт.&lt;/p&gt;&lt;/article&gt;&lt;/div&gt;&lt;a href=&quot;index.html&quot;&gt;Звіт&lt;/a&gt;&lt;/main&gt;&lt;style&gt; .demo{margin:1rem 0;overflow:auto}.fixed{width:650px}.fluid{width:100%}.yellow{background:#ffcf35}.blue{background:#315edc;color:white}.red{background:#ef5151}.white{background:white}.demo td,.demo div{padding:12px}.layout-table td{border:2px solid #222}.floats{overflow:hidden}.side{float:left;width:25%;min-height:240px}.right{float:right;width:75%}.row{display:flex;gap:8px}.row&gt;*{flex:1}.footer{clear:both}.flex-demo{display:flex;gap:12px;flex-wrap:wrap}.flex-demo article{flex:1 1 150px;background:#fff;padding:16px;border:1px solid #aaa}&lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</pre></details><details><summary>appWEB/style.css</summary><pre>* {box-sizing: border-box}
-body {margin:0;background:#f8f5ec;color:#183c32;font:1rem/1.55 Georgia,serif}
-header,main,footer {max-width:70rem;margin:auto;padding:1.5rem}
-header {border-bottom:1px solid #b8c6b8}
-h1 {font-size:clamp(2rem,5vw,3.5rem);line-height:1.1}
-h2 + p {color:#40584e}
-a {color:#215e47} nav &gt; a {margin-right:1rem}
-.cards {display:flex;gap:1rem}
-.card {flex:1;background:white;border:1px solid #a5b6a8;padding:1rem;border-radius:8px;transition:transform .2s}
-.card:hover {transform:translateY(-3px)}
-img {max-width:100%;height:auto}
-#catalog {scroll-margin-top:1rem}
-table {width:100%;border-collapse:collapse;background:white}
-th,td {padding:.75rem;border:1px solid #c0c9bb;text-align:left}
-input,select,button {font:inherit;padding:.5rem}
-input[required] {border:1px solid #63846d}
-button {background:#215e47;color:white;border:0;border-radius:4px;cursor:pointer}
-form {padding:1rem;background:#e2e9df;margin:1rem 0}
-label {display:block;margin:.5rem 0}
-pre {background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid #ccc}
-.burger {display:none}
-@media(max-width:900px){.cards{flex-wrap:wrap}.card{flex-basis:45%}}
-@media(max-width:600px){.cards{display:block}.card{margin-bottom:1rem}.burger{display:block}nav{display:none}nav.open{display:block}nav&gt;a{display:block}header,main,footer{padding:1rem}}
-</pre></details></section><section id="lab4"><details><summary>Результати запуску JavaScript (Node.js)</summary><pre>&quot;Shipping to Україна will cost 120 credits&quot;
-&quot;Insufficient funds!&quot;
-&quot;You ordered 3 droids worth 300 credits!&quot;
-[1,2,3]
-{&quot;sum&quot;:14,&quot;max&quot;:9,&quot;maxIndex&quot;:2,&quot;minOdd&quot;:1,&quot;minOddIndex&quot;:3,&quot;sorted&quot;:[1,2,5,9]}
-</pre></details><h2>ЛР №4. Основи JavaScript у HTML-документі</h2><p>За парним номером у списку виконано вправи 1–8; завдання 7 і 9 — варіант 2. Використано prompt, alert, switch, функції, масиви, сортування та динамічне меню. Додано демонстраційну авторизацію на основній сторінці.</p><p>getShippingMessage("Україна",100,20) → 120 credits; makeArray([1,2],[3,4],3) → [1,2,3].</p><details><summary>LR/js/lesson-4.js</summary><pre>// 1. Визначити чверть години за введеним часом.
-function task1(){const hour=prompt(&quot;Час HH:MM&quot;);console.log(`Час: ${hour}`);if(!hour||!/^([01]\d|2[0-3]):[0-5]\d$/.test(hour))return alert(&quot;Некоректний час&quot;);const minute=Number(hour.split(&quot;:&quot;)[1]);alert(`Чверть години: ${Math.min(4,Math.max(1,Math.ceil(minute/15)))}`);}
-// 2. День тижня за числом через switch.
-function task2(){const day=prompt(&quot;День 1–7&quot;);let finish;switch(day){case &quot;1&quot;:finish=&quot;Понеділок&quot;;break;case &quot;2&quot;:finish=&quot;Вівторок&quot;;break;case &quot;3&quot;:finish=&quot;Середа&quot;;break;case &quot;4&quot;:finish=&quot;Четвер&quot;;break;case &quot;5&quot;:finish=&quot;П’ятниця&quot;;break;case &quot;6&quot;:finish=&quot;Субота&quot;;break;case &quot;7&quot;:finish=&quot;Неділя&quot;;break;default:finish=&quot;Помилка&quot;;}log(finish);alert(finish);}
-// 3. Перевірка логіна User1–User3 і пароля.
-function task3(){const users={User1:&quot;book123&quot;,User2:&quot;pass222&quot;,User3:&quot;pass333&quot;};let name=prompt(&quot;Логін User1–User3&quot;);if(!name)name=prompt(&quot;Повторіть логін&quot;);console.log(`Логін: ${name}`);if(!name)return alert(&quot;Cancelled&quot;);if(!Object.hasOwn(users,name))return alert(&quot;I don&#x27;t know you&quot;);const password=prompt(&quot;Пароль&quot;);alert(password===users[name]?`Hello, ${name}`:&quot;Incorrect password&quot;);}
-// 4. Повідомлення про доставку.
-function getShippingMessage(country,price,deliveryFee){return `Shipping to ${country} will cost ${price+deliveryFee} credits`;}
-// 5. Перевірити достатність кредитів для купівлі дроїдів.
-function makeTransaction(quantity,pricePerDroid,customerCredits){const totalPrice=quantity*pricePerDroid;return totalPrice&gt;customerCredits?&quot;Insufficient funds!&quot;:`You ordered ${quantity} droids worth ${totalPrice} credits!`;}
-// 6. Об’єднати масиви й обмежити довжину.
-function makeArray(firstArray,secondArray,maxLength){return firstArray.concat(secondArray).slice(0,maxLength);}
-// 7. Варіант 2. Сума за парними індексами, максимум та мінімум за непарними індексами; сортування.
-function analyzeArray(a){return {sum:a.filter((_,i)=&gt;i%2===0).reduce((s,n)=&gt;s+n,0),max:Math.max(...a),maxIndex:a.indexOf(Math.max(...a)),minOdd:Math.min(...a.filter((_,i)=&gt;i%2===1)),minOddIndex:a.reduce((best,n,i)=&gt;i%2===1&amp;&amp;(best===-1||n&lt;a[best])?i:best,-1),sorted:[...a].sort((x,y)=&gt;x-y)};}
-function task7(){const raw=prompt(&quot;Кількість елементів (2–100)&quot;,&quot;6&quot;);const n=Number(raw);if(!Number.isInteger(n)||n&lt;2||n&gt;100)return log(&quot;Некоректна кількість&quot;);const a=Array.from({length:n},()=&gt;Math.floor(Math.random()*41)-20);log({input:a,...analyzeArray(a)});}
-// 8. Двовимірний масив: перший і останній елементи; вставити 25 після другого.
-function task8(){const matrix=Array.from({length:2},()=&gt;Array.from({length:4},()=&gt;Math.floor(Math.random()*41)-20));const a=matrix.flat();const first=a[0],last=a.at(-1);a.splice(2,0,25);log({matrix,first,last,result:a});}
-// 9. Динамічне горизонтальне та вертикальне меню зі статичного масиву.
-const menu=[{title:&quot;Каталог&quot;,items:[[&quot;Книги&quot;,&quot;../appWEB/index.html&quot;],[&quot;Про клуб&quot;,&quot;../appWEB/about.html&quot;]]},{title:&quot;Роботи&quot;,items:[[&quot;Звіт&quot;,&quot;../appRECORD/index.html&quot;],[&quot;Резюме&quot;,&quot;../INDEPENDENT/index.html&quot;]]}];
-function renderMenus(){for(const target of document.querySelectorAll(&quot;[data-menu]&quot;)){target.innerHTML=menu.map(item=&gt;`&lt;details&gt;&lt;summary&gt;${item.title}&lt;/summary&gt;${item.items.map(([label,url])=&gt;`&lt;a href=&quot;${url}&quot;&gt;${label}&lt;/a&gt;`).join(&quot; · &quot;)}&lt;/details&gt;`).join(&quot;&quot;);}}
-// 10. Валідація авторизації реалізована у appWEB/index.html.
-</pre></details><details><summary>LR/index.html</summary><pre>&lt;!doctype html&gt;
-&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;JavaScript&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../appWEB/style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;h1&gt;Лабораторні 4–5&lt;/h1&gt;&lt;p&gt;Варіант 2. Результати відображаються на сторінці та в Console.&lt;/p&gt;&lt;h2&gt;ЛР 4&lt;/h2&gt;&lt;button onclick=&quot;task1()&quot;&gt;Завдання 1&lt;/button&gt; &lt;button onclick=&quot;task2()&quot;&gt;Завдання 2&lt;/button&gt; &lt;button onclick=&quot;task3()&quot;&gt;Завдання 3&lt;/button&gt; &lt;button onclick=&quot;log(getShippingMessage(&#x27;Україна&#x27;,100,20))&quot;&gt;Завдання 4&lt;/button&gt; &lt;button onclick=&quot;log(makeTransaction(3,100,200));log(makeTransaction(3,100,400))&quot;&gt;Завдання 5&lt;/button&gt; &lt;button onclick=&quot;log(makeArray([1,2],[3,4],3))&quot;&gt;Завдання 6&lt;/button&gt; &lt;button onclick=&quot;task7()&quot;&gt;Завдання 7&lt;/button&gt; &lt;button onclick=&quot;task8()&quot;&gt;Завдання 8&lt;/button&gt; &lt;button onclick=&quot;renderMenus()&quot;&gt;Завдання 9&lt;/button&gt; &lt;h3&gt;Горизонтальне меню&lt;/h3&gt;&lt;div data-menu style=&quot;display:flex;gap:2rem&quot;&gt;&lt;/div&gt;&lt;h3&gt;Вертикальне меню&lt;/h3&gt;&lt;div data-menu&gt;&lt;/div&gt;&lt;h2&gt;ЛР 5&lt;/h2&gt;&lt;button onclick=&quot;lesson5()&quot;&gt;Виконати вправи&lt;/button&gt;&lt;form id=&quot;registration&quot;&gt;&lt;label&gt;Ім’я &lt;input name=&quot;name&quot;&gt;&lt;/label&gt;&lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot;&gt;&lt;/label&gt;&lt;button&gt;Реєстрація&lt;/button&gt;&lt;/form&gt;&lt;button onclick=&quot;document.querySelector(&#x27;#output&#x27;).textContent=&#x27;&#x27;&quot;&gt;Очистити&lt;/button&gt;&lt;pre id=&quot;output&quot;&gt;&lt;/pre&gt;&lt;a href=&quot;../index.html&quot;&gt;До проєкту&lt;/a&gt;&lt;/main&gt;&lt;script&gt;function log(value){console.log(value);document.querySelector(&quot;#output&quot;).textContent+=(typeof value===&quot;string&quot;?value:JSON.stringify(value,null,2))+&quot;\n&quot;;}&lt;/script&gt;&lt;script src=&quot;js/lesson-4.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;js/lesson-5.js&quot;&gt;&lt;/script&gt;&lt;script&gt;renderMenus();document.querySelector(&quot;#registration&quot;).addEventListener(&quot;submit&quot;,e=&gt;{e.preventDefault();const user=Object.fromEntries(new FormData(e.target));submitForm(user,u=&gt;log(&quot;Зареєстровано: &quot;+u.name),m=&gt;log(m));});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</pre></details></section><section id="lab5"><details><summary>Результати запуску JavaScript (Node.js)</summary><pre>[&quot;Місто&quot;,&quot;Підмогильний&quot;]
-24000
-[&quot;Книга&quot;,&quot;література&quot;,300,2]
-{&quot;name&quot;:&quot;Іван&quot;,&quot;age&quot;:20,&quot;city&quot;:&quot;Київ&quot;}
-&quot;Іван, 20, ІС-44&quot;
-&quot;Олена, 19, ІС-44&quot;
-&quot;Андрій, 20, ІС-44&quot;
-&quot;Марія, 19, ІС-44&quot;
-&quot;Олег, 20, ІС-44&quot;
-[{&quot;id&quot;:1,&quot;name&quot;:&quot;Іван&quot;,&quot;age&quot;:20,&quot;group&quot;:&quot;ІС-44&quot;,&quot;grade&quot;:90},{&quot;id&quot;:2,&quot;name&quot;:&quot;Олена&quot;,&quot;age&quot;:19,&quot;group&quot;:&quot;ІС-44&quot;,&quot;grade&quot;:85},{&quot;id&quot;:3,&quot;name&quot;:&quot;Андрій&quot;,&quot;age&quot;:20,&quot;group&quot;:&quot;ІС-44&quot;,&quot;grade&quot;:88},{&quot;id&quot;:4,&quot;name&quot;:&quot;Марія&quot;,&quot;age&quot;:19,&quot;group&quot;:&quot;ІС-44&quot;,&quot;grade&quot;:95},{&quot;id&quot;:5,&quot;name&quot;:&quot;Олег&quot;,&quot;age&quot;:20,&quot;group&quot;:&quot;ІС-44&quot;,&quot;grade&quot;:72}]
-[&quot;Олена&quot;,&quot;demo@example.org&quot;]
-[&quot;Місто&quot;,&quot;Тигролови&quot;,&quot;Підмогильний&quot;]
-[&quot;Клуб&quot;,&quot;Іван&quot;]
-10
-6
-16
-4
-4
-9
-16
-[25,64]
-[&quot;Вітаю, Гість!&quot;,&quot;Вітаю, Іван!&quot;]
-8
-2
-15
-[{&quot;name&quot;:&quot;Книга&quot;,&quot;price&quot;:300,&quot;available&quot;:true},{&quot;name&quot;:&quot;Зошит&quot;,&quot;price&quot;:50,&quot;available&quot;:false}]
-[{&quot;name&quot;:&quot;Книга&quot;,&quot;price&quot;:360,&quot;available&quot;:true},{&quot;name&quot;:&quot;Зошит&quot;,&quot;price&quot;:60,&quot;available&quot;:false}]
-true
-[&quot;HTML&quot;,&quot;CSS&quot;,&quot;JS&quot;]
-&quot;Навчання JavaScript продовжується!&quot;
-</pre></details><h2>ЛР №5. Об’єкти, callback та методи масивів</h2><p>Варіант 2: об’єкт 2,8; методи 2,9; масив об’єктів 2,6; деструктуризація 2,6,9; callback 2,9; стрілочні функції 2,7; стрілочні callback 2,4,10; методи масивів 2,6,9. Функції виводять результати на сторінку і в консоль.</p><p>getSquare(5) → 25; some() → true для відсутнього товару; flatMap() → HTML, CSS, JS.</p><details><summary>LR/js/lesson-5.js</summary><pre>function lesson5(){
-// Об’єкт 2, 8: Книга та динамічний доступ.
-const book={title:&quot;Місто&quot;,author:&quot;Підмогильний&quot;,year:1928,genre:&quot;роман&quot;,pages:304};log([book.title,book.author]);
-const employee={name:&quot;Олена&quot;,position:&quot;редактор&quot;,salary:24000};const propertyName=&quot;salary&quot;;log(employee[propertyName]);
-// Методи об’єкта 2, 9: values та fromEntries.
-const product={title:&quot;Книга&quot;,category:&quot;література&quot;,price:300,quantity:2};log(Object.values(product));log(Object.fromEntries([[&quot;name&quot;,&quot;Іван&quot;],[&quot;age&quot;,20],[&quot;city&quot;,&quot;Київ&quot;]]));
-// Масив об’єктів 2, 6: виведення та оновлення оцінки.
-const students=[{id:1,name:&quot;Іван&quot;,age:20,group:&quot;ІС-44&quot;,grade:90},{id:2,name:&quot;Олена&quot;,age:19,group:&quot;ІС-44&quot;,grade:75},{id:3,name:&quot;Андрій&quot;,age:20,group:&quot;ІС-44&quot;,grade:88},{id:4,name:&quot;Марія&quot;,age:19,group:&quot;ІС-44&quot;,grade:95},{id:5,name:&quot;Олег&quot;,age:20,group:&quot;ІС-44&quot;,grade:72}];
-for(const s of students)log(`${s.name}, ${s.age}, ${s.group}`);for(const s of students)if(s.id===2)s.grade=85;log(students);
-// Деструктуризація 2, 6, 9.
-const user={name:&quot;Олена&quot;,email:&quot;demo@example.org&quot;,phone:&quot;123&quot;};const {name:userName,email:userEmail}=user;log([userName,userEmail]);
-const books=[book,{title:&quot;Тигролови&quot;,author:&quot;Багряний&quot;,year:1944},{title:&quot;Лісова пісня&quot;,author:&quot;Українка&quot;,year:1911}];const [{title:first,author},{title:second}]=books;log([first,second,author]);
-const company={name:&quot;Клуб&quot;,director:{firstName:&quot;Іван&quot;,lastName:&quot;Лісовий&quot;,position:&quot;керівник&quot;}};const {name:companyName,director:{firstName:directorName}}=company;log([companyName,directorName]);
-// Callback 2, 9: калькулятор і квадрати масиву.
-function calculate(a,b,operation){return operation(a,b);}for(const operation of [(a,b)=&gt;a+b,(a,b)=&gt;a-b,(a,b)=&gt;a*b,(a,b)=&gt;a/b])log(calculate(8,2,operation));
-function processArray(a,callback){for(const n of a)callback(n);}processArray([2,3,4],n=&gt;log(n*n));
-// Стрілочні функції 2, 7.
-const getSquare=n=&gt;n*n;log([getSquare(5),getSquare(8)]);const createGreeting=(name=&quot;Гість&quot;)=&gt;`Вітаю, ${name}!`;log([createGreeting(),createGreeting(&quot;Іван&quot;)]);
-// Стрілочні callback 2, 4, 10.
-for(const operation of [(a,b)=&gt;a+b,(a,b)=&gt;a-b,(a,b)=&gt;a*b])log(calculate(5,3,operation));setTimeout(()=&gt;log(&quot;Навчання JavaScript продовжується!&quot;),2000);
-// Перебираючі методи 2, 6, 9.
-const products=[{name:&quot;Книга&quot;,price:300,available:true},{name:&quot;Зошит&quot;,price:50,available:false}];log(products);log(products.map(p=&gt;({...p,price:p.price*1.2})));log(products.some(p=&gt;!p.available));log([{name:&quot;Іван&quot;,subjects:[&quot;HTML&quot;,&quot;CSS&quot;]},{name:&quot;Олена&quot;,subjects:[&quot;JS&quot;]}].flatMap(s=&gt;s.subjects));
+<html lang="uk" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Звіти №1–7 · Полиця читача</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../appWEB/style.css">
+  <link rel="stylesheet" href="../appRECORD/style.css">
+  <script defer src="../assets/nav.js"></script>
+  <script defer src="../appRECORD/reports.js"></script>
+  
+</head>
+<body><span class="route" id="lab1"></span><span class="route" id="lab2"></span><span class="route" id="lab3"></span><span class="route" id="lab4"></span><span class="route" id="lab5"></span><span class="route" id="lab6"></span><span class="route" id="lab7"></span>
+  <a href="#main" class="skip">Перейти до змісту</a>
+  <header class="top wrap">
+    <a class="brand" href="../index.html">Полиця читача</a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="../index.html">Головна</a>
+      <a href="../appWEB/index.html">Каталог</a>
+      <a href="../LR7/index.html">Галерея</a>
+      <a href="../LR7/2-form.html">Відгук</a>
+      <a href="../appRECORD/index.html" aria-current="page">Звіти</a>
+      <a href="../INDEPENDENT/index.html">Резюме</a>
+    </nav>
+    
+    <button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+  <main class="wrap " id="main">
+<nav class="labnav" aria-label="Перейти до звіту"><a href="index.html#lab1" aria-current="page"><span>ЛР </span>01</a><a href="index.html#lab2"><span>ЛР </span>02</a><a href="index.html#lab3"><span>ЛР </span>03</a><a href="index.html#lab4"><span>ЛР </span>04</a><a href="index.html#lab5"><span>ЛР </span>05</a><a href="lab6.html"><span>ЛР </span>06</a><a href="lab7.html"><span>ЛР </span>07</a></nav>
+<div id="parts">
+  <article class="report" data-lab="1" >
+    <header class="report-head">
+      <div>
+        <p class="eyebrow">Лабораторна робота №1 · HTML</p>
+        <h1>Теги й атрибути HTML-документа</h1>
+        <p class="dim">Ростислав Пастушенко · ІС-44 · Варіант 2</p>
+        <nav class="flow" aria-label="Демонстрація"><a href="../appWEB/index.html#availability" class="button">Таблиця й форма →</a><a href="../appWEB/about.html" class="under">Предметна область</a></nav>
+      </div>
+      <img src="../assets/misto-small.webp" alt="Вечірнє місто над Дніпром у променях сонця" width="720" height="480">
+    </header>
+    <section class="unit">
+      <p class="eyebrow">01 · Завдання</p>
+      <h2>Мета роботи</h2>
+      <p>Створити каталог студентського книжкового клубу. Показати структуру сторінки, навігацію, зображення, таблицю, списки та форму для вибору книжки.</p>
+      <ol>
+  <li>Відділив навігацію, основний вміст і підвал тегами <code>header</code>, <code>main</code> та <code>footer</code>. До ілюстрацій додав опис у <code>alt</code>.</li>
+  <li>У таблиці фонду вказав назву, автора та кількість примірників. Використав <code>caption</code>, <code>thead</code>, <code>tbody</code> і заголовки <code>th</code>.</li>
+  <li>Правила клубу оформив вкладеним списком <code>ul</code>. Порядок отримання книжки задав через <code>ol</code>.</li>
+  <li>Значення з <code>select</code> передається методом GET. Після вибору «Тигролови» сторінка отримує <code>request.html?book=Тигролови</code> й показує дані видання з каталогу.</li>
+</ol>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">02 · Перевірка</p>
+      <h2>Результат у браузері</h2>
+      <figure><a href="../assets/lab1.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/lab1.webp" alt="Рис. 1. Таблиця наявності та форма запиту на одне видання."></a><figcaption>Рис. 1. Таблиця наявності та форма запиту на одне видання.</figcaption></figure>
+<figure><a href="../assets/request.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/request.webp" alt="Рис. 2. Запит на роман Івана Багряного «Тигролови»."></a><figcaption>Рис. 2. Запит на роман Івана Багряного «Тигролови».</figcaption></figure>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">03 · Лістинг</p>
+      <h2>Код програми</h2>
+      <div class="files">
+        <details><summary>appWEB/index.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang="uk" id="top"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Каталог · Полиця читача&lt;/title&gt;
+  &lt;link rel="icon" href="../assets/mark.svg"&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;link rel="stylesheet" href="shelf.css"&gt;
+  &lt;script defer src="js/books.js"&gt;&lt;/script&gt;
+  &lt;script defer src="js/cart.js"&gt;&lt;/script&gt;
+  &lt;script defer src="js/catalog.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../assets/nav.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip"&gt;Перейти до змісту&lt;/a&gt;
+  &lt;header class="top wrap"&gt;
+    &lt;a class="brand" href="../index.html"&gt;Полиця читача&lt;/a&gt;
+    &lt;nav id="menu" aria-label="Головне меню"&gt;
+      &lt;a href="../index.html"&gt;Головна&lt;/a&gt;
+      &lt;a href="../appWEB/index.html" aria-current="page"&gt;Каталог&lt;/a&gt;
+      &lt;a href="../LR7/index.html"&gt;Галерея&lt;/a&gt;
+      &lt;a href="../LR7/2-form.html"&gt;Відгук&lt;/a&gt;
+      &lt;a href="../appRECORD/index.html"&gt;Звіти&lt;/a&gt;
+      &lt;a href="../INDEPENDENT/index.html"&gt;Резюме&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;button id="openCart" aria-haspopup="dialog"&gt;
+      &lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"&gt;
+        &lt;path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 1 1 8 0v4"/&gt;
+      &lt;/svg&gt;
+      Кошик &lt;span id="counter"&gt;0&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"&gt;
+      &lt;svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"&gt;&lt;path d="M3 6h18M3 12h18M3 18h18"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main id="main" class="wrap"&gt;
+    &lt;div class="lead catalog-lead"&gt;
+      &lt;div&gt;
+        &lt;p class="eyebrow"&gt;Студентський книжковий клуб&lt;/p&gt;
+        &lt;h1&gt;Книжкова полиця&lt;/h1&gt;
+        &lt;nav class="tools" aria-label="Сервіси клубу"&gt;
+          &lt;a href="#availability"&gt;Наявність&lt;/a&gt;&lt;a href="#quick"&gt;Запит&lt;/a&gt;&lt;a href="#rules"&gt;Правила&lt;/a&gt;&lt;a href="#login"&gt;Вхід&lt;/a&gt;&lt;a href="about.html"&gt;Про клуб&lt;/a&gt;
+        &lt;/nav&gt;
+      &lt;/div&gt;
+      &lt;label class="search"&gt;
+        &lt;svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"&gt;
+          &lt;circle cx="10" cy="10" r="7"/&gt;&lt;path d="m15 15 6 6"/&gt;
+        &lt;/svg&gt;
+        &lt;input type="search" id="search" placeholder="Назва або автор" aria-label="Пошук за назвою або автором"&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+    &lt;section id="catalog" aria-label="Каталог книжок"&gt;&lt;/section&gt;
+    &lt;p id="empty" hidden&gt;Такої книжки немає. Спробуйте іншу назву або прізвище автора.&lt;/p&gt;
+    &lt;div class="pager"&gt;
+      &lt;span class="dim" id="range" role="status"&gt;&lt;/span&gt;
+      &lt;nav id="pages" aria-label="Сторінки каталогу"&gt;&lt;/nav&gt;
+    &lt;/div&gt;
+    &lt;section id="availability"&gt;
+      &lt;div&gt;
+        &lt;p class="eyebrow"&gt;Читальна зала · ЛР №1&lt;/p&gt;
+        &lt;h2&gt;Наявність книжок&lt;/h2&gt;
+        &lt;table class="stock"&gt;
+          &lt;caption&gt;Кількість примірників у фонді клубу&lt;/caption&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Назва&lt;/th&gt;&lt;th scope="col"&gt;Автор&lt;/th&gt;&lt;th scope="col"&gt;К-сть&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=misto"&gt;Місто&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Валер’ян Підмогильний&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=tyhrolovy"&gt;Тигролови&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Іван Багряний&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=lisova"&gt;Лісова пісня&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Леся Українка&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=intermezzo"&gt;Intermezzo&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Михайло Коцюбинський&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=perehresni"&gt;Перехресні стежки&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Іван Франко&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=tini"&gt;Тіні забутих предків&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Михайло Коцюбинський&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=more"&gt;На камені&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Михайло Коцюбинський&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=kaidashi"&gt;Кайдашева сім’я&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Іван Нечуй-Левицький&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;a href="?title=zemlia"&gt;Земля&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ольга Кобилянська&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;div class="panel" id="rules"&gt;
+          &lt;h3&gt;Правила клубу&lt;/h3&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Книжку можна взяти на 14 днів.
+              &lt;ul&gt;&lt;li&gt;Поверніть її до читальної зали.&lt;/li&gt;&lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;Бережіть сторінки. Для нотаток використовуйте закладки.&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="stack"&gt;
+        &lt;article class="panel inset" id="quick"&gt;
+          &lt;p class="eyebrow"&gt;Запит на одну книжку&lt;/p&gt;
+          &lt;h3&gt;Як узяти видання&lt;/h3&gt;
+          &lt;ol&gt;&lt;li&gt;Знайдіть назву в таблиці.&lt;/li&gt;&lt;li&gt;Виберіть її у формі нижче.&lt;/li&gt;&lt;li&gt;Покажіть запит у читальній залі.&lt;/li&gt;&lt;/ol&gt;
+          &lt;form action="request.html" method="get"&gt;
+            &lt;label&gt;Книжка
+            &lt;select name="book"&gt;
+              &lt;option&gt;Місто&lt;/option&gt;
+              &lt;option&gt;Тигролови&lt;/option&gt;
+              &lt;option&gt;Лісова пісня&lt;/option&gt;
+              &lt;option&gt;Intermezzo&lt;/option&gt;
+              &lt;option&gt;Перехресні стежки&lt;/option&gt;
+              &lt;option&gt;Тіні забутих предків&lt;/option&gt;
+              &lt;option&gt;На камені&lt;/option&gt;
+              &lt;option&gt;Кайдашева сім’я&lt;/option&gt;
+              &lt;option&gt;Земля&lt;/option&gt;
+            &lt;/select&gt;&lt;/label&gt;
+            &lt;button type="submit"&gt;Переглянути запит →&lt;/button&gt;
+          &lt;/form&gt;
+        &lt;/article&gt;
+        &lt;form class="panel fieldstack" id="login" autocomplete="off"&gt;
+          &lt;div&gt;&lt;p class="eyebrow"&gt;ЛР №4 · Вправа 10&lt;/p&gt;&lt;h3&gt;Вхід до клубу&lt;/h3&gt;
+            &lt;p class="dim"&gt;Навчальна форма. Для перевірки введіть &lt;b&gt;User1&lt;/b&gt; і &lt;b&gt;book123&lt;/b&gt;.&lt;/p&gt;&lt;/div&gt;
+          &lt;label&gt;Логін&lt;input required name="user" autocomplete="off" placeholder="User1"&gt;&lt;/label&gt;
+          &lt;label&gt;Пароль&lt;input required type="password" name="password" minlength="6" autocomplete="off" placeholder="Мінімум 6 символів"&gt;&lt;/label&gt;
+          &lt;button type="submit"&gt;Увійти&lt;/button&gt;
+          &lt;output id="status" role="status"&gt;&lt;/output&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;dialog id="bookDialog" aria-labelledby="bookName"&gt;
+    &lt;button class="dismiss" aria-label="Закрити" data-close&gt;×&lt;/button&gt;
+    &lt;div id="bookInfo"&gt;&lt;/div&gt;
+  &lt;/dialog&gt;
+  &lt;dialog id="cartDialog" aria-labelledby="cartTitle"&gt;
+    &lt;button class="dismiss" aria-label="Закрити" data-close&gt;×&lt;/button&gt;
+    &lt;p class="eyebrow"&gt;Запит на 14 днів&lt;/p&gt;
+    &lt;h2 id="cartTitle"&gt;Кошик&lt;/h2&gt;
+    &lt;ul id="cartList"&gt;&lt;/ul&gt;
+    &lt;p id="cartSummary" aria-live="polite"&gt;&lt;/p&gt;
+    &lt;div class="flow"&gt;
+      &lt;button id="saveRequest"&gt;Сформувати запит&lt;/button&gt;
+      &lt;button class="ghost" id="clearCart"&gt;Очистити&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id="request" hidden&gt;&lt;/div&gt;
+  &lt;/dialog&gt;
+  &lt;output id="message" role="status"&gt;&lt;/output&gt;
+  &lt;footer class="wrap"&gt;
+    &lt;a href="../index.html"&gt;← До робіт&lt;/a&gt;
+    &lt;a href="../appRECORD/lab6.html"&gt;Звіт №6&lt;/a&gt;&lt;a href="../appRECORD/lab7.html"&gt;Звіт №7&lt;/a&gt;
+    &lt;a href="#top"&gt;Угору ↑&lt;/a&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<details><summary>appWEB/about.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang="uk" id="top"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Про клуб · Полиця читача&lt;/title&gt;
+  &lt;link rel="icon" href="../assets/mark.svg"&gt;
+  &lt;link rel="stylesheet" href="../appWEB/style.css"&gt;
+  &lt;script defer src="../assets/nav.js"&gt;&lt;/script&gt;
+  
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip"&gt;Перейти до змісту&lt;/a&gt;
+  &lt;header class="top wrap"&gt;
+    &lt;a class="brand" href="../index.html"&gt;Полиця читача&lt;/a&gt;
+    &lt;nav id="menu" aria-label="Головне меню"&gt;
+      &lt;a href="../index.html"&gt;Головна&lt;/a&gt;
+      &lt;a href="../appWEB/index.html" aria-current="page"&gt;Каталог&lt;/a&gt;
+      &lt;a href="../LR7/index.html"&gt;Галерея&lt;/a&gt;
+      &lt;a href="../LR7/2-form.html"&gt;Відгук&lt;/a&gt;
+      &lt;a href="../appRECORD/index.html"&gt;Звіти&lt;/a&gt;
+      &lt;a href="../INDEPENDENT/index.html"&gt;Резюме&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"&gt;
+      &lt;svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"&gt;&lt;path d="M3 6h18M3 12h18M3 18h18"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class="wrap " id="main"&gt;
+  &lt;section class="spread"&gt;
+    &lt;div&gt;&lt;p class="eyebrow"&gt;Про застосунок · ЛР №1&lt;/p&gt;
+      &lt;h1&gt;Спільна полиця&lt;/h1&gt;
+      &lt;p class="dim"&gt;«Полиця читача» — студентський книжковий клуб. Тут можна погортати добірку української літератури й підготувати список книжок, які хочеться взяти додому.&lt;/p&gt;
+      &lt;div class="flow"&gt;&lt;a class="button" href="index.html"&gt;Переглянути каталог →&lt;/a&gt;&lt;a class="under" href="index.html#rules"&gt;Правила клубу&lt;/a&gt;&lt;/div&gt;
+    &lt;/div&gt;&lt;img src="../assets/kaidashi-small.webp" alt="Дозрілі груші на гілках саду" width="720" height="480"&gt;
+  &lt;/section&gt;
+  &lt;div class="half"&gt;
+    &lt;section class="panel"&gt;
+      &lt;p class="eyebrow"&gt;Предметна область&lt;/p&gt;
+      &lt;h2&gt;Як працює клуб&lt;/h2&gt;
+      &lt;ol&gt;&lt;li&gt;Читач шукає книжку за назвою чи прізвищем автора.&lt;/li&gt;
+      &lt;li&gt;Відкриває опис, звіряє кількість примірників і додає потрібні видання до кошика.&lt;/li&gt;
+      &lt;li&gt;Формує запит і показує його в читальній залі. Для однієї книжки є &lt;a href="index.html#quick"&gt;коротка форма&lt;/a&gt;.&lt;/li&gt;&lt;/ol&gt;
+      &lt;p class="band"&gt;Це навчальний прототип. Він не бронює примірники й не передає запити на сервер.&lt;/p&gt;
+      &lt;a href="../appRECORD/index.html#lab1" class="under"&gt;До першого звіту →&lt;/a&gt;
+    &lt;/section&gt;
+    &lt;section class="panel inset"&gt;
+      &lt;p class="eyebrow"&gt;Бізнес-логіка&lt;/p&gt;
+      &lt;h2&gt;Вимоги до застосунку&lt;/h2&gt;
+      &lt;p&gt;&lt;b&gt;Функціональні&lt;/b&gt;&lt;/p&gt;
+      &lt;ul&gt;&lt;li&gt;Пошук за назвою та автором, три картки на сторінці.&lt;/li&gt;&lt;li&gt;Кількість у кошику обмежена фондом клубу.&lt;/li&gt;
+      &lt;li&gt;Попередній перегляд запиту на 14 днів, демонстраційний вхід і відгук про ілюстрації.&lt;/li&gt;&lt;/ul&gt;
+      &lt;p class="captionline"&gt;&lt;b&gt;Нефункціональні&lt;/b&gt;&lt;/p&gt;
+      &lt;ul&gt;&lt;li&gt;Адаптивна верстка та керування з клавіатури.&lt;/li&gt;&lt;li&gt;Локальні ілюстрації й шрифти. Кошик та чернетка відгуку зберігаються у браузері.&lt;/li&gt;&lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;footer class="wrap"&gt;&lt;span&gt;Ростислав Пастушенко · ІС-44 &lt;span class="sep"&gt;/&lt;/span&gt; КПІ ім. Ігоря Сікорського&lt;/span&gt;
+  &lt;a href="../appWEB/about.html"&gt;Про клуб&lt;/a&gt;&lt;a href="../appRECORD/index.html"&gt;Звіти №1–7&lt;/a&gt;&lt;a href="#top"&gt;Угору ↑&lt;/a&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<details><summary>appWEB/request.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang="uk" id="top"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Перегляд запиту · Полиця читача&lt;/title&gt;
+  &lt;link rel="icon" href="../assets/mark.svg"&gt;
+  &lt;link rel="stylesheet" href="../appWEB/style.css"&gt;
+  &lt;script defer src="../assets/nav.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../appWEB/js/books.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../appWEB/js/request.js"&gt;&lt;/script&gt;
+  
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip"&gt;Перейти до змісту&lt;/a&gt;
+  &lt;header class="top wrap"&gt;
+    &lt;a class="brand" href="../index.html"&gt;Полиця читача&lt;/a&gt;
+    &lt;nav id="menu" aria-label="Головне меню"&gt;
+      &lt;a href="../index.html"&gt;Головна&lt;/a&gt;
+      &lt;a href="../appWEB/index.html" aria-current="page"&gt;Каталог&lt;/a&gt;
+      &lt;a href="../LR7/index.html"&gt;Галерея&lt;/a&gt;
+      &lt;a href="../LR7/2-form.html"&gt;Відгук&lt;/a&gt;
+      &lt;a href="../appRECORD/index.html"&gt;Звіти&lt;/a&gt;
+      &lt;a href="../INDEPENDENT/index.html"&gt;Резюме&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"&gt;
+      &lt;svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"&gt;&lt;path d="M3 6h18M3 12h18M3 18h18"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class="wrap " id="main"&gt;
+  &lt;article class="asset-ticket panel"&gt;
+    &lt;img id="request-image" src="../assets/misto-small.webp" alt=""&gt;
+    &lt;div&gt;&lt;p class="eyebrow"&gt;Попередній перегляд · 14 днів&lt;/p&gt;
+      &lt;h1 id="selection"&gt;Виберіть книгу&lt;/h1&gt;
+      &lt;p id="request-author" class="dim"&gt;&lt;/p&gt;
+      &lt;p id="request-desc" class="text"&gt;Поверніться до форми й виберіть книжку з каталогу.&lt;/p&gt;
+      &lt;p class="band" id="pickup" hidden&gt;Один примірник · Читальна зала&lt;br&gt;Покажіть цей запит у клубі. Це чернетка, онлайн-бронювання немає.&lt;/p&gt;
+      &lt;div class="flow"&gt;&lt;a class="button" href="index.html#quick"&gt;Змінити книжку&lt;/a&gt;&lt;a class="under" href="index.html"&gt;До каталогу →&lt;/a&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  &lt;/main&gt;
+  &lt;footer class="wrap"&gt;&lt;span&gt;Ростислав Пастушенко · ІС-44 &lt;span class="sep"&gt;/&lt;/span&gt; КПІ ім. Ігоря Сікорського&lt;/span&gt;
+  &lt;a href="../appWEB/about.html"&gt;Про клуб&lt;/a&gt;&lt;a href="../appRECORD/index.html"&gt;Звіти №1–7&lt;/a&gt;&lt;a href="#top"&gt;Угору ↑&lt;/a&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<details><summary>appWEB/js/request.js</summary><pre><code>// Параметр book звіряється з джерелом даних каталогу.
+const title = new URLSearchParams(location.search).get("book");
+const chosen = books.find(item =&gt; item.title === title);
+if (chosen) {
+  const image = document.querySelector("#request-image");
+  image.src = chosen.image;
+  image.alt = chosen.art;
+  document.querySelector("#selection").textContent = chosen.title;
+  document.querySelector("#request-author").textContent = chosen.author + " · " + chosen.genre;
+  document.querySelector("#request-desc").textContent = chosen.description;
+  document.querySelector("#pickup").hidden = false;
+}</code></pre></details>
+<details><summary>appWEB/js/books.js</summary><pre><code>// Каталог книжкового клубу. Метод класу спільний для всіх екземплярів.
+class Book {
+  constructor(id, title, author, genre, copies, description, art, tint) {
+    Object.assign(this, { id, title, author, genre, copies, description, art, tint });
+  }
+
+  get image() {
+    return `../assets/${this.id}-small.webp`;
+  }
+
+  matches(query) {
+    return `${this.title} ${this.author}`.toLocaleLowerCase("uk").includes(query);
+  }
 }
-// Стрілочний callback 10: обробка реєстрації.
-function submitForm(user,onSuccess,onError){if(user.name.trim()&amp;&amp;user.email.trim())onSuccess(user);else onError(&quot;Заповніть поля&quot;);}
-</pre></details><details><summary>LR/index.html</summary><pre>&lt;!doctype html&gt;
-&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;JavaScript&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../appWEB/style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;h1&gt;Лабораторні 4–5&lt;/h1&gt;&lt;p&gt;Варіант 2. Результати відображаються на сторінці та в Console.&lt;/p&gt;&lt;h2&gt;ЛР 4&lt;/h2&gt;&lt;button onclick=&quot;task1()&quot;&gt;Завдання 1&lt;/button&gt; &lt;button onclick=&quot;task2()&quot;&gt;Завдання 2&lt;/button&gt; &lt;button onclick=&quot;task3()&quot;&gt;Завдання 3&lt;/button&gt; &lt;button onclick=&quot;log(getShippingMessage(&#x27;Україна&#x27;,100,20))&quot;&gt;Завдання 4&lt;/button&gt; &lt;button onclick=&quot;log(makeTransaction(3,100,200));log(makeTransaction(3,100,400))&quot;&gt;Завдання 5&lt;/button&gt; &lt;button onclick=&quot;log(makeArray([1,2],[3,4],3))&quot;&gt;Завдання 6&lt;/button&gt; &lt;button onclick=&quot;task7()&quot;&gt;Завдання 7&lt;/button&gt; &lt;button onclick=&quot;task8()&quot;&gt;Завдання 8&lt;/button&gt; &lt;button onclick=&quot;renderMenus()&quot;&gt;Завдання 9&lt;/button&gt; &lt;h3&gt;Горизонтальне меню&lt;/h3&gt;&lt;div data-menu style=&quot;display:flex;gap:2rem&quot;&gt;&lt;/div&gt;&lt;h3&gt;Вертикальне меню&lt;/h3&gt;&lt;div data-menu&gt;&lt;/div&gt;&lt;h2&gt;ЛР 5&lt;/h2&gt;&lt;button onclick=&quot;lesson5()&quot;&gt;Виконати вправи&lt;/button&gt;&lt;form id=&quot;registration&quot;&gt;&lt;label&gt;Ім’я &lt;input name=&quot;name&quot;&gt;&lt;/label&gt;&lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot;&gt;&lt;/label&gt;&lt;button&gt;Реєстрація&lt;/button&gt;&lt;/form&gt;&lt;button onclick=&quot;document.querySelector(&#x27;#output&#x27;).textContent=&#x27;&#x27;&quot;&gt;Очистити&lt;/button&gt;&lt;pre id=&quot;output&quot;&gt;&lt;/pre&gt;&lt;a href=&quot;../index.html&quot;&gt;До проєкту&lt;/a&gt;&lt;/main&gt;&lt;script&gt;function log(value){console.log(value);document.querySelector(&quot;#output&quot;).textContent+=(typeof value===&quot;string&quot;?value:JSON.stringify(value,null,2))+&quot;\n&quot;;}&lt;/script&gt;&lt;script src=&quot;js/lesson-4.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;js/lesson-5.js&quot;&gt;&lt;/script&gt;&lt;script&gt;renderMenus();document.querySelector(&quot;#registration&quot;).addEventListener(&quot;submit&quot;,e=&gt;{e.preventDefault();const user=Object.fromEntries(new FormData(e.target));submitForm(user,u=&gt;log(&quot;Зареєстровано: &quot;+u.name),m=&gt;log(m));});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</pre></details></section></main></body></html>
+
+const books = [
+  new Book("misto", "Місто", "Валер’ян Підмогильний", "Роман", 1,
+    "Степан Радченко приїздить до Києва вчитися. Місто поступово змінює його плани, стосунки й уявлення про те, що означає досягти успіху.",
+    "Вечірнє місто над Дніпром у променях сонця", "#e6dfd0"),
+  new Book("tyhrolovy", "Тигролови", "Іван Багряний", "Пригодницький роман", 2,
+    "Григорій Многогрішний вистрибує з потяга, що везе в’язнів на Далекий Схід. У тайзі він знаходить прихисток у родині Сірків і вчиться жити на волі.",
+    "Тигр серед густих заростей тайги", "#eddece"),
+  new Book("lisova", "Лісова пісня", "Леся Українка", "Драма-феєрія", 3,
+    "Звуки Лукашевої сопілки пробуджують Мавку. У волинському лісі зустрічаються два світи з різними уявленнями про любов, обов’язок та свободу.",
+    "Місяць і вербові гілки над лісовим озером", "#d9e4dc"),
+  new Book("intermezzo", "Intermezzo", "Михайло Коцюбинський", "Новела", 2,
+    "Втомлений від міста оповідач шукає тиші серед кононівських полів. Спів жайворонків і світло сонця повертають йому здатність слухати людей.",
+    "Сонце над хвилями золотого збіжжя", "#efe2c4"),
+  new Book("perehresni", "Перехресні стежки", "Іван Франко", "Роман", 1,
+    "Адвокат Євгеній Рафалович приїздить у провінційне місто, де зустрічає давнє кохання. Його особиста історія переплітається з боротьбою за права селян.",
+    "Дві звивисті стежки крізь пагорби", "#e4d8d1"),
+  new Book("tini", "Тіні забутих предків", "Михайло Коцюбинський", "Повість", 3,
+    "Іван і Марічка належать до двох ворогуючих родів. Їхня історія оживає серед полонин, гуцульської музики й переказів про духів Карпат.",
+    "Смереки на тлі туманних карпатських хребтів", "#d4dfe3"),
+  new Book("more", "На камені", "Михайло Коцюбинський", "Новела", 2,
+    "У кримському селищі біля моря Фатьма зустрічає молодого Алі. В їхній історії колір води, шум хвиль і суворі скелі стають такими ж важливими, як учинки героїв.",
+    "Білий вітрильник на темно-синіх хвилях", "#d4dfea"),
+  new Book("kaidashi", "Кайдашева сім’я", "Іван Нечуй-Левицький", "Повість", 2,
+    "Після одруження синів у родині Кайдашів кожна дрібниця стає приводом для суперечки. Навіть звичайна груша виростає в символ родинної ворожнечі.",
+    "Дозрілі груші на гілках саду", "#e2e5ce"),
+  new Book("zemlia", "Земля", "Ольга Кобилянська", "Повість", 1,
+    "Доля буковинської родини пов’язана з клаптем землі, заробленим тяжкою працею. Бажання успадкувати наділ загострює суперництво між братами.",
+    "Зоране поле під великим червоним сонцем", "#e7d6c9")
+];</code></pre></details>
+      </div>
+    </section>
+    <section class="end">
+      <h2>Висновки</h2><p>Ім’я поля визначає ключ у рядку запиту. Якщо параметр book не збігається з назвою в каталозі, сторінка пропонує повернутися до вибору. Довільний текст із URL не потрапляє в розмітку.</p>
+      <div class="flow"><a href="../index.html#labs">← Усі роботи</a>
+      <a href="../appRECORD/index.html#lab2">До роботи №2 →</a></div>
+    </section>
+  </article>
+  <article class="report" data-lab="2" hidden>
+    <header class="report-head">
+      <div>
+        <p class="eyebrow">Лабораторна робота №2 · CSS</p>
+        <h1>Каскадні таблиці стилів</h1>
+        <p class="dim">Ростислав Пастушенко · ІС-44 · Варіант 2</p>
+        <nav class="flow" aria-label="Демонстрація"><a href="../INDEPENDENT/index.html" class="button">Відкрити резюме →</a><a href="../appWEB/index.html" class="under">Каталог</a></nav>
+      </div>
+      <img src="../assets/tyhrolovy-small.webp" alt="Тигр серед густих заростей тайги" width="720" height="480">
+    </header>
+    <section class="unit">
+      <p class="eyebrow">01 · Завдання</p>
+      <h2>Мета роботи</h2>
+      <p>Оформити сторінки клубу та резюме за допомогою різних селекторів. Перевірити, як успадкування й порядок правил впливають на вигляд елементів.</p>
+      <ul>
+  <li>Універсальний селектор <code>*</code> включає відступи й рамки в розрахунок розміру. Селектор <code>body</code> задає колір, шрифт та інтервал між рядками.</li>
+  <li>Клас <code>.panel</code> оформлює змістові блоки. Ідентифікатор <code>#availability</code> задає сітку для таблиці й форм.</li>
+  <li>Сусідній селектор <code>h2 + p</code> додає відступ першому абзацу після заголовка. Дочірній селектор <code>nav &gt; a</code> застосовується до посилань у меню.</li>
+  <li>У полі <code>input[required]:user-invalid</code> після спроби надіслати форму змінюється рамка. При наведенні на картку <code>.bookLink:hover .cover</code> обкладинка трохи підіймається.</li>
+</ul>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">02 · Перевірка</p>
+      <h2>Результат у браузері</h2>
+      <figure><a href="../assets/lab2.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/lab2.webp" alt="Рис. 1. Резюме з навичками та посиланнями на навчальні роботи."></a><figcaption>Рис. 1. Резюме з навичками та посиланнями на навчальні роботи.</figcaption></figure>
+<figure><a href="../assets/shelf.png" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/shelf.png" alt="Рис. 2. Картки видань, стилі кнопок і навігація каталогу."></a><figcaption>Рис. 2. Картки видань, стилі кнопок і навігація каталогу.</figcaption></figure>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">03 · Лістинг</p>
+      <h2>Код програми</h2>
+      <div class="files">
+        <details><summary>appWEB/style.css</summary><pre><code>@import url("../LR7/CSS/base.css");
+/* Спільні елементи */
+html{scroll-padding-top:18px}
+body{min-width:0}
+::selection{background:#ffdfaa;color:#173e35}
+.skip{position:absolute;top:-150px;left:1rem;background:var(--ink);color:white;padding:.75rem;z-index:5}
+.skip:focus{top:12px}
+h1,h2,h3{overflow-wrap:anywhere}
+h2 + p{margin-top:12px}
+.top nav &gt; a{padding:9px 0 7px}
+.top nav{gap:clamp(15px,2.2vw,32px)}
+.top nav a:hover,.top nav a[aria-current=page]{color:#a0391f}
+.brand{flex-shrink:0}
+.burger{display:none}
+a,button{transition:background-color .18s,color .18s,border-color .18s}
+.under,.practice{font-size:.92rem;font-weight:780;text-decoration:none}
+.under:hover,.practice:hover{color:var(--accent);text-decoration:underline}
+.sep{padding:0 6px;color:var(--accent)}
+footer.wrap span:first-child{margin-right:auto}
+footer.wrap{gap:12px 26px}
+input[required]:user-invalid{border-color:var(--accent)}
+.button span{font-size:1.15rem;line-height:1}
+.button:hover{border-color:#265e4d}
+.ghost.button:hover{border-color:#a4bcaa}
+.controls{display:flex;gap:8px;flex-shrink:0}
+.controls button{width:37px;min-height:37px;border-radius:50%;font-size:18px;padding:0}
+/* Головна сторінка */
+.intro{display:grid;grid-template-columns:1fr 48%;gap:3%;align-items:center;padding:clamp(34px,4vw,57px) 0}
+.intro .copy{padding-bottom:28px}
+.intro h1{font-size:clamp(2.4rem,4.7vw,3.8rem);line-height:1.105;letter-spacing:-.052em;margin-block:17px 22px}
+.intro .byline{font-size:clamp(.88rem,1.3vw,1.04rem);font-weight:600;color:var(--muted)}
+.intro .byline span{color:var(--accent);margin-inline:4px}
+.intro .flow{gap:18px 26px;margin-top:32px}
+.intro .button{padding:15px 21px;gap:18px}
+.featured{min-width:0}
+.featured&gt;a,.thumb{display:block;overflow:hidden;border-radius:12px;background:#eddab8}
+.featured img,.thumb img{height:auto;object-fit:cover;width:100%;transition:transform .35s ease}
+.featured img{aspect-ratio:1.73}
+.featured&gt;a:hover img,.thumb:hover img{transform:scale(1.04)}
+.featured figcaption,.section-title,.meta{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.featured figcaption{margin-top:13px;font-size:.81rem;font-weight:670}
+#slide-num{white-space:nowrap;letter-spacing:.045em;font-size:.77rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+#slide-name{border-left:1px solid #b5c3b8;padding-left:14px}
+#labs{border-top:1.5px solid var(--ink)}
+.section-title{padding:29px 0}
+.section-title h2{font-size:clamp(1.8rem,3vw,2.35rem)}
+.chapters{margin:0;padding:0;list-style:none}
+.chapter{display:grid;grid-template-columns:36px 100px minmax(0,1fr) max-content;gap:clamp(18px,2.2vw,35px);align-items:center;border-top:1px solid var(--line);padding-block:21px}
+.chapter-no{font:600 1.45rem var(--serif);font-variant-numeric:tabular-nums;color:var(--accent)}
+.thumb{border-radius:8px}
+.thumb img{aspect-ratio:1.5}
+.chapter h3{line-height:1.25;font-size:clamp(1.2rem,1.9vw,1.48rem);letter-spacing:-.035em}
+.chapter h3 a{text-decoration:none}
+.chapter h3 a:hover{color:var(--accent)}
+.chapter p{font-size:.93rem;margin-top:5px}
+.chapter-links{display:flex;align-items:center;gap:clamp(16px,2.8vw,40px)}
+.chapter-links .button{gap:17px;padding-inline:16px}
+.chapter:last-child{padding-bottom:0}
+/* Вступ, рубрики й картки */
+.half{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,34px);align-items:start}
+.spread{display:grid;grid-template-columns:1fr 43%;gap:6%;align-items:center;margin-block:46px}
+.spread img{width:100%;height:auto;border-radius:12px;aspect-ratio:1.7;object-fit:cover}
+.spread .dim{margin:18px 0 24px;max-width:54ch}
+.panel{padding:clamp(19px,2.6vw,32px);border:1px solid var(--line);border-radius:13px;background:var(--white);min-width:0}
+.panel h2,.panel h3{margin-bottom:13px}
+.panel ul,.panel ol{margin:8px 0 0;padding-left:1.3em}
+.panel li+li{margin-top:6px}
+.panel li::marker,.num{color:var(--accent);font-weight:800}
+.panel li ul{margin-block:5px}
+.panel p+p{margin-top:12px}
+.panel .flow{margin-top:18px}
+.band{border-block:1px solid var(--line);padding-block:25px;margin-block:32px}
+.inset{background:#e8ede1;border:1px solid #d5dacd}
+.captionline{margin:18px 0;color:var(--muted);max-width:65ch}
+.panel label{display:grid;gap:6px;font-size:.94rem;font-weight:750}
+.panel :is(input,select){width:100%;font-size:1rem;font-weight:520}
+.panel form,.fieldstack{display:grid;gap:17px}
+.panel output:not(:empty){border-radius:6px;background:var(--leaf);padding:10px 12px;display:block;overflow-wrap:anywhere}
+.panel output[data-ok=false]{background:#ffe0cc}
+.panel button{justify-self:start}
+#availability{margin-top:46px;border-top:1px solid var(--line);padding-top:38px;display:grid;grid-template-columns:1.4fr 1fr;gap:4%}
+#availability .panel{margin-top:20px}
+#availability .stack{align-self:start}
+#availability h2{margin-bottom:12px}
+.stock{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem}
+.stock caption{text-align:left;color:var(--muted);font-size:.94rem;padding:0 0 19px}
+.stock th,.stock td{padding:12px 10px;border-bottom:1px solid var(--line)}
+.stock td:first-child{font-weight:750}
+.stock th{font-weight:800;color:var(--muted);background:#e9ede4}
+.stock :is(td,th):last-child{text-align:center}
+.stock tbody tr:hover{background:#f7ecd9}
+.tools{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;font-size:.88rem;font-weight:700}
+.tools a{color:var(--muted)}
+.tools a:hover{color:var(--accent)}
+.catalog-lead .tools{margin-top:13px}
+.catalog-lead{align-items:center}
+.catalog-lead .search{margin-top:18px}
+.asset-ticket{display:grid;grid-template-columns:40% 1fr;gap:4%;margin:55px auto;align-items:center;max-width:940px}
+.asset-ticket img{width:100%;aspect-ratio:.86;object-fit:cover;height:auto;border-radius:12px}
+.asset-ticket h1{margin-bottom:12px}
+.asset-ticket .text{max-width:46ch;margin-top:16px}
+.asset-ticket .flow{margin-top:24px}
+.asset-ticket .band{margin-block:22px;padding-block:17px;color:var(--muted)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin:0}
+.skills dt{font:600 1.38rem var(--serif)}
+.skills dd{margin:5px 0 12px;color:var(--muted)}
+.portfolio{border-top:1px solid var(--line)}
+.portfolio a{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:750;padding:15px 0}
+.portfolio a:hover{color:var(--accent)}
+.portfolio a::after{content:"→";margin-left:auto}
+.portfolio img{width:78px;border-radius:6px;height:53px;object-fit:cover}
+@media(min-width:901px) and (max-width:1060px){.top nav{gap:16px;font-size:.88rem}.top{gap:12px}.top .brand{font-size:1.2rem}}
+@media(max-width:900px){
+ .top{flex-wrap:wrap;gap:9px;min-height:70px;padding-block:13px;align-items:center}
+ .top .brand{margin-right:auto}
+ .top nav{order:6;width:100%;flex-wrap:wrap;padding:6px 0;gap:6px 25px}
+ .js .burger{display:inline-flex;padding:0;min-height:42px;width:42px}
+ .js .top nav:not(.open){display:none}
+ .intro{grid-template-columns:1fr 47%;gap:4%}
+ .intro .flow{gap:15px;margin-top:20px}
+ .intro .button{padding:12px 15px;gap:10px}
+ .intro h1{font-size:4.7vw}
+ .intro .copy{padding-bottom:12px}
+ .meta{gap:7px;flex-wrap:wrap}
+ #slide-name{padding:0;border:0}
+ #availability{grid-template-columns:1fr;gap:15px}
+ #availability .stack{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .chapter{grid-template-columns:28px 80px 1fr;gap:6px 16px}
+ .chapter-links{grid-column:3/4;gap:22px}
+ .chapter-links .button{min-height:34px;padding:4px 12px;gap:11px}
+ .thumb,.chapter-no{align-self:start;grid-row:1/3}
+ .thumb{grid-column:2}.chapter-no{grid-column:1}
+ .chapter-copy{grid-column:3}
+ .spread{gap:4%}
+}
+@media(max-width:700px){
+ .wrap{width:90%}
+ .intro,.spread,.asset-ticket,.half,#availability .stack{grid-template-columns:1fr;gap:22px}
+ .intro,.spread,.asset-ticket{padding:27px 0;margin:0}
+ .intro .copy{padding:0}
+ .intro h1{font-size:clamp(2.15rem,9.3vw,3.6rem);margin-block:10px 15px}
+ .intro .byline{font-size:.875rem}
+ .intro .byline span{margin-inline:1px}
+ .intro .flow{gap:15px 18px}
+ .intro .button{min-height:46px}
+ .intro .under{font-size:.87rem}
+ .featured figcaption{margin-top:10px;gap:8px}
+ .featured img{aspect-ratio:1.92}
+ .meta{gap:2px 8px;line-height:1.4}
+ .meta span{font-size:.76rem}
+ .controls{gap:6px}
+ .controls button{min-height:39px;width:39px}
+ .section-title{padding:22px 0;gap:7px}
+ .section-title h2{font-size:clamp(1.45rem,6.1vw,1.9rem)}
+ .chapter{grid-template-columns:68px 1fr;gap:9px 16px;padding:19px 0}
+ .chapter-copy,.chapter-links{grid-column:2}
+ .chapter-copy h3{font-size:1.14rem}
+ .chapter-copy p{font-size:.845rem}
+ .chapter-no{grid-row:2;align-self:center;font-size:1.1rem}
+ .chapter-links{flex-wrap:wrap;gap:4px 14px}
+ .chapter-links .button,.chapter-links .practice{font-size:.825rem}
+ .thumb{grid-column:1;grid-row:1}
+ .thumb img{aspect-ratio:1/1}
+ .section-title .under{white-space:nowrap;font-size:.82rem}
+ .skills{grid-template-columns:1fr}
+ .spread img,.asset-ticket img{aspect-ratio:1.88}
+ .tools{gap:6px 14px;font-size:.81rem}
+ .catalog-lead .search{margin:0}
+ .stock{font-size:.8rem;overflow-wrap:anywhere}
+ .stock th,.stock td{padding:10px 5px}
+ .stock th:last-child{width:55px}
+ #availability .stack{gap:0}
+ footer.wrap{font-size:.8rem;gap:14px 22px}
+ footer.wrap span:first-child{flex-basis:100%}
+ .brand{gap:7px}
+ .brand::before{width:29px}
+ .panel{padding:18px}
+}
+@media(max-width:410px){
+ .top{gap:6px}
+ .top .brand{font-size:1.08rem}
+ .brand::before{width:26px}
+ .top #openCart{min-height:42px}
+ #openCart svg{display:none}
+ .chapter-links{gap:8px 11px}
+ .chapter-links .button{padding-inline:7px;gap:5px}
+ .practice{padding-block:5px}
+}
+@media(max-width:365px){
+ .top .brand{font-size:1rem;gap:5px}
+ .brand::before{width:22px}
+ .top #openCart{padding:6px;font-size:.78rem}
+ .intro .flow{gap:12px}
+ .intro .button{padding-inline:10px}
+ .section-title .under{display:none}
+ .chapter{gap:8px 11px;grid-template-columns:54px auto}
+ .chapter p{font-size:.82rem}
+ .chapter-links .button,.chapter-links .practice{font-size:.79rem}
+}
+@media print{.top,.skip,footer.wrap,.controls,.labnav,.burger,.tools{display:none!important}.wrap{width:100%}.panel,.chapter{break-inside:avoid}body{background:white}}</code></pre></details>
+<details><summary>appWEB/shelf.css</summary><pre><code>#openCart{padding:9px 14px}
+#counter{background:#f9efd6;color:var(--ink);border-radius:24px;padding:2px 6px;min-width:24px;text-align:center}
+.search{display:flex;align-items:center;gap:12px;border-radius:8px;min-width:min(100%,296px);border:1px solid #adbaae;background:var(--white);padding:0 12px}
+.search input{background:none;border:none;padding-left:0;width:100%;outline:0}
+.search:focus-within{outline:2px solid var(--accent)}
+#catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.volume{min-width:0}
+.bookLink{border:0;background:transparent;color:inherit;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:0;gap:0;text-align:left}
+.bookLink:hover{background:transparent}
+.paper{background:var(--tint);display:grid;place-items:center;aspect-ratio:1.13;width:100%;border-radius:11px;overflow:hidden}
+.cover{background:#fffaf0;width:51%;aspect-ratio:.69;height:auto;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding-top:8%;color:#122e2b;box-shadow:-1px 2px 0 #fefbf3,-3px 4px 0 #bdaf9b,-4px 6px 0 #fffaf0,0 13px 20px #31271336;position:relative;container-type:inline-size;transition:transform .25s ease;text-align:center}
+.cover:before{content:"";position:absolute;inset:0 auto 0 0;width:8%;background:linear-gradient(90deg,#59493455,transparent 52%,#6e56331a 78%,transparent)}
+.cover b{font:600 11cqw/1.05 var(--serif);width:94%;margin-inline:auto;letter-spacing:-.04em}
+.cover small{font:760 5.2cqw/1.25 Manrope,Arial,sans-serif;letter-spacing:.02em;width:92%}
+.cover img{display:block;width:100%;height:57%;object-fit:cover}
+.bookLink:hover .cover{transform:translateY(-5px) rotate(-1.3deg)}
+.bookLink:hover .title{text-decoration:underline;text-underline-offset:4px}
+.title{font:600 clamp(1.25rem,2vw,1.53rem)/1.28 var(--serif);margin:18px 0 5px}
+.author{font-weight:550;line-height:1.5;color:var(--muted)}
+.action{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:17px;font-size:.88rem}
+.action button{padding:8px 13px;min-height:40px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:32px;padding-top:22px;font-size:.92rem}
+.pager nav{display:flex;gap:6px;flex-wrap:wrap}
+.pager button{padding:7px;min-height:39px;min-width:39px}
+dialog{background:var(--white);color:inherit;width:min(594px,92%);max-height:90vh;border:none;border-radius:16px;padding:36px 32px;box-shadow:0 20px 70px #11282244}
+dialog::backdrop{background:#0d211ee0}
+dialog .dismiss{position:absolute;top:10px;right:10px;background:var(--white);color:var(--ink);border:0;padding:0;width:40px;min-height:40px;border-radius:100%;font-size:26px}
+dialog .dismiss:hover{background:var(--leaf)}
+#bookDialog{width:min(760px,94%);padding:0}
+#bookInfo{display:grid;grid-template-columns:40% 1fr}
+#bookInfo .paper{height:100%;aspect-ratio:auto;border-radius:0}
+#bookInfo .cover{width:63%}
+.description{padding:46px 32px 32px}
+.description p:not(.eyebrow){margin:12px 0 18px}
+#cartList{list-style:none;padding:0;max-height:36vh;overflow:auto}
+#cartList li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:16px 0}
+#cartList b{flex:1;min-width:140px}
+#cartList button{min-width:33px;padding:4px 8px;min-height:34px}
+#cartList button:last-child{font-size:.8rem;color:var(--accent)}
+#cartSummary{margin-bottom:20px}
+#request{margin-top:20px;padding:14px;background:var(--leaf);border-radius:8px}
+#message:not(:empty){position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 22px;max-width:92vw;width:max-content;border-radius:10px;box-shadow:0 8px 20px #21362726;pointer-events:none}
+footer.wrap{margin-top:30px}
+@media(max-width:900px){#catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.top{gap:12px}.top .brand{margin-right:auto}.search{width:100%}.pager{justify-content:center}.pager nav{width:100%;justify-content:center}}
+@media(max-width:600px){
+  #catalog,#bookInfo{grid-template-columns:1fr}
+  .paper{aspect-ratio:1.22}.cover{width:46%}.title{margin-top:13px}
+  .action{margin-top:10px}#openCart{font-size:.85rem;padding:8px;gap:5px}
+  #bookInfo .paper{height:190px}#bookInfo .cover{width:107px}
+  .description,dialog{padding:24px 18px}#cartList b{min-width:100%}
+}
+@media(max-width:350px){.top .brand{font-size:1rem}#openCart svg{display:none}}
+
+#quick form{margin-top:20px}
+#quick label{font-size:.9rem}
+#quick select{max-width:100%;margin-top:6px}
+#quick button{margin-top:0}
+#availability .stack{min-width:0}
+@media(min-width:751px){.catalog-lead{align-items:center}}
+@media(max-width:900px){.top{gap:7px}.top .brand{margin-right:auto}.top nav{order:6}}
+@media(max-width:410px){#openCart svg{display:none}.top{gap:5px}}
+@media(max-width:365px){#openCart{padding:7px 5px}}</code></pre></details>
+<details><summary>LR7/CSS/base.css</summary><pre><code>@font-face{font-family:Manrope;src:url(../../assets/manrope-cyrillic-wght-normal.woff2);font-weight:200 800;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Manrope;src:url(../../assets/manrope-latin-wght-normal.woff2);font-weight:200 800;font-display:swap;unicode-range:U+0000-03FF,U+2000-2115,U+2120-22FF}
+@font-face{font-family:Lora;src:url(../../assets/lora-cyrillic-600-normal.woff2);font-weight:600;font-display:swap;unicode-range:U+0400-052F}
+@font-face{font-family:Lora;src:url(../../assets/lora-latin-600-normal.woff2);font-weight:600;font-display:swap;unicode-range:U+0000-03FF,U+2000-22FF}
+:root{--ink:#163c34;--muted:#4e675e;--line:#cdd5c9;--paper:#f8f6f0;--accent:#a53c24;--leaf:#deebdc;--white:#fffefa;--serif:Lora,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:500 16px/1.55 Manrope,Arial,sans-serif}
+body:has(dialog[open]),body:has(.basicLightbox--visible){overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button,.button{border:1px solid var(--ink);background:var(--ink);color:var(--white);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.92rem;font-weight:720;min-height:44px;line-height:1.35;padding:10px 18px;text-decoration:none;cursor:pointer}
+button:hover,.button:hover{background:#265e4d}
+button:disabled{opacity:.42;cursor:default}
+a{color:inherit;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--accent)}
+.ghost{color:var(--ink);background:transparent;border-color:var(--line)}
+.ghost:hover{background:var(--leaf)}
+input,textarea,select{min-width:0;max-width:100%;padding:11px 14px;border:1px solid #87978b;border-radius:7px;background:white}
+textarea{resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid #c2592e;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:600;line-height:1.12;text-wrap:pretty}
+h1{font-size:clamp(2.15rem,4.2vw,3.55rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.46rem,2.4vw,2.05rem);letter-spacing:-.025em}
+h3{font-size:1.35rem}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,91%);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;border-bottom:1px solid var(--line);padding-block:15px}
+.brand{font-size:1.4rem;display:inline-flex;align-items:center;gap:10px;letter-spacing:-.035em;text-decoration:none}
+.brand::before{content:"";width:34px;height:29px;background:url(../../assets/mark.svg) center/contain no-repeat;flex:none}
+.top nav{display:flex;align-items:center;gap:26px;font-size:.93rem;font-weight:710}
+.top nav a{text-decoration:none;padding-block:5px;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current=page]{border-color:var(--accent);color:var(--accent)}
+.eyebrow{font:800 .74rem/1.55 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.145em;color:var(--accent);margin-bottom:10px}
+.lead{padding:42px 0 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.dim{color:var(--muted)}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+footer.wrap{border-top:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-top:48px;padding-block:22px 40px;color:var(--muted);font-size:.875rem}
+[hidden]{display:none!important}
+@media(max-width:750px){
+ .top{align-items:flex-start;flex-wrap:wrap;padding-block:19px;gap:16px}
+ .top nav{order:3;gap:10px 20px;flex-wrap:wrap;width:100%;font-size:.9rem}
+ .top nav a{padding:1px 0}
+ .lead{align-items:flex-start;flex-direction:column;padding:27px 0 22px;gap:14px}
+ .brand{font-size:1.18rem;min-height:40px}
+ .wrap{width:min(92%,1120px)}
+ footer.wrap{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</code></pre></details>
+<details><summary>INDEPENDENT/index.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang="uk" id="top"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Резюме · Ростислав Пастушенко · Полиця читача&lt;/title&gt;
+  &lt;link rel="icon" href="../assets/mark.svg"&gt;
+  &lt;link rel="stylesheet" href="../appWEB/style.css"&gt;
+  &lt;script defer src="../assets/nav.js"&gt;&lt;/script&gt;
+  
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip"&gt;Перейти до змісту&lt;/a&gt;
+  &lt;header class="top wrap"&gt;
+    &lt;a class="brand" href="../index.html"&gt;Полиця читача&lt;/a&gt;
+    &lt;nav id="menu" aria-label="Головне меню"&gt;
+      &lt;a href="../index.html"&gt;Головна&lt;/a&gt;
+      &lt;a href="../appWEB/index.html"&gt;Каталог&lt;/a&gt;
+      &lt;a href="../LR7/index.html"&gt;Галерея&lt;/a&gt;
+      &lt;a href="../LR7/2-form.html"&gt;Відгук&lt;/a&gt;
+      &lt;a href="../appRECORD/index.html"&gt;Звіти&lt;/a&gt;
+      &lt;a href="../INDEPENDENT/index.html" aria-current="page"&gt;Резюме&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"&gt;
+      &lt;svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"&gt;&lt;path d="M3 6h18M3 12h18M3 18h18"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class="wrap " id="main"&gt;
+  &lt;article&gt;
+    &lt;header class="spread"&gt;
+      &lt;div&gt;
+        &lt;p class="eyebrow"&gt;Резюме · ІС-44&lt;/p&gt;
+        &lt;h1&gt;Ростислав&lt;br&gt;Пастушенко&lt;/h1&gt;
+        &lt;p class="dim"&gt;Студент факультету інформатики та обчислювальної техніки КПІ ім. Ігоря Сікорського. Вивчаю фронтенд на прикладі студентського книжкового клубу.&lt;/p&gt;
+        &lt;div class="flow"&gt;&lt;a class="button" href="../appWEB/index.html"&gt;Мій проєкт →&lt;/a&gt;&lt;a class="under" href="https://github.com/m1mik1/IC-44-Frontend-Pastushenko"&gt;Код на GitHub ↗&lt;/a&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;img src="../assets/tini.webp" alt="Смереки на тлі туманних карпатських хребтів" width="720" height="480"&gt;
+    &lt;/header&gt;
+    &lt;div class="half"&gt;
+      &lt;section class="panel"&gt;
+        &lt;p class="eyebrow"&gt;Практичні навички&lt;/p&gt;
+        &lt;h2&gt;Технології&lt;/h2&gt;
+        &lt;dl class="skills"&gt;
+          &lt;div&gt;&lt;dt&gt;HTML&lt;/dt&gt;&lt;dd&gt;Семантична розмітка, форми та таблиці.&lt;/dd&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;dt&gt;CSS&lt;/dt&gt;&lt;dd&gt;Адаптивна верстка, Flexbox і Grid.&lt;/dd&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;dt&gt;JavaScript&lt;/dt&gt;&lt;dd&gt;DOM, обробники подій і локальне сховище.&lt;/dd&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;dt&gt;Git&lt;/dt&gt;&lt;dd&gt;Версії проєкту й публікація через GitHub Pages.&lt;/dd&gt;&lt;/div&gt;
+        &lt;/dl&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;p class="eyebrow"&gt;Вибрані роботи&lt;/p&gt;
+        &lt;div class="portfolio"&gt;
+          &lt;a href="../appRECORD/layout.html"&gt;&lt;img src="../assets/lisova-small.webp" alt="Місяць і вербові гілки над лісовим озером" width="720" height="480"&gt;Порівняння макетів&lt;/a&gt;
+          &lt;a href="../LR/index.html#lab5"&gt;&lt;img src="../assets/perehresni-small.webp" alt="Дві звивисті стежки крізь пагорби" width="720" height="480"&gt;Практикум JavaScript&lt;/a&gt;
+          &lt;a href="../LR7/index.html"&gt;&lt;img src="../assets/tyhrolovy-small.webp" alt="Тигр серед густих заростей тайги" width="720" height="480"&gt;Галерея ілюстрацій&lt;/a&gt;
+          &lt;a href="../appRECORD/index.html#lab2"&gt;&lt;img src="../assets/intermezzo-small.webp" alt="Сонце над хвилями золотого збіжжя" width="720" height="480"&gt;Звіт про оформлення сторінок&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  &lt;/main&gt;
+  &lt;footer class="wrap"&gt;&lt;span&gt;Ростислав Пастушенко · ІС-44 &lt;span class="sep"&gt;/&lt;/span&gt; КПІ ім. Ігоря Сікорського&lt;/span&gt;
+  &lt;a href="../appWEB/about.html"&gt;Про клуб&lt;/a&gt;&lt;a href="../appRECORD/index.html"&gt;Звіти №1–7&lt;/a&gt;&lt;a href="#top"&gt;Угору ↑&lt;/a&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+      </div>
+    </section>
+    <section class="end">
+      <h2>Висновки</h2><p>Спільні кольори та шрифти задаються один раз у змінних CSS. Окремі правила каталогу змінюють обкладинки й кошик, залишаючи меню й заголовки узгодженими з резюме.</p>
+      <div class="flow"><a href="../index.html#labs">← Усі роботи</a>
+      <a href="../appRECORD/index.html#lab3">До роботи №3 →</a></div>
+    </section>
+  </article>
+  <article class="report" data-lab="3" hidden>
+    <header class="report-head">
+      <div>
+        <p class="eyebrow">Лабораторна робота №3 · CSS</p>
+        <h1>Верстка CSS, Flexbox та адаптивність</h1>
+        <p class="dim">Ростислав Пастушенко · ІС-44 · Варіант 2</p>
+        <nav class="flow" aria-label="Демонстрація"><a href="../appRECORD/layout.html" class="button">Відкрити макети →</a><a href="../appRECORD/layout.html#flex" class="under">Flexbox</a></nav>
+      </div>
+      <img src="../assets/lisova-small.webp" alt="Місяць і вербові гілки над лісовим озером" width="720" height="480">
+    </header>
+    <section class="unit">
+      <p class="eyebrow">01 · Завдання</p>
+      <h2>Мета роботи</h2>
+      <p>Порівняти фіксовану й гумову ширину. Побудувати макети за допомогою таблиць і плаваючих блоків та перевірити перенесення карток Flexbox.</p>
+      <ol>
+  <li><b>Таблиця, варіант 2.</b> Об’єднав клітинки по горизонталі через <code>colspan</code> і по вертикалі через <code>rowspan</code>.</li>
+  <li><b>Блоки, варіант 3.</b> Властивість <code>float</code> створює колонки шириною 25% і 75%. Нижній рядок починається після колонок завдяки <code>clear: both</code>.</li>
+  <li><b>Flexbox, варіант 2.</b> Чотири модулі професії Java-розробника переносяться на новий рядок у вузькому контейнері.</li>
+  <li>Для порівняння звузив контейнер повзунком. Фіксований макет зберіг ширину 650 px. Гумовий перебудувався до 100% доступного простору. У каталозі за ширини до 900 px залишаються дві колонки, а до 600 px — одна.</li>
+</ol>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">02 · Перевірка</p>
+      <h2>Результат у браузері</h2>
+      <figure><a href="../assets/lab3.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/lab3.webp" alt="Рис. 1. Два варіанти табличної верстки."></a><figcaption>Рис. 1. Два варіанти табличної верстки.</figcaption></figure>
+<figure><a href="../assets/blocks.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/blocks.webp" alt="Рис. 2. Відображення блоків за ширини контейнера 50%."></a><figcaption>Рис. 2. Відображення блоків за ширини контейнера 50%.</figcaption></figure>
+<figure><a href="../assets/flex.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/flex.webp" alt="Рис. 3. Чотири модулі професії Java-розробника."></a><figcaption>Рис. 3. Чотири модулі професії Java-розробника.</figcaption></figure>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">03 · Лістинг</p>
+      <h2>Код програми</h2>
+      <div class="files">
+        <details><summary>appRECORD/layout.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang="uk" id="top"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;ЛР №3 · Верстка · Полиця читача&lt;/title&gt;
+  &lt;link rel="icon" href="../assets/mark.svg"&gt;
+  &lt;link rel="stylesheet" href="../appWEB/style.css"&gt;
+  &lt;link rel="stylesheet" href="../appRECORD/layout.css"&gt;
+  &lt;script defer src="../assets/nav.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../appRECORD/layout.js"&gt;&lt;/script&gt;
+  
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip"&gt;Перейти до змісту&lt;/a&gt;
+  &lt;header class="top wrap"&gt;
+    &lt;a class="brand" href="../index.html"&gt;Полиця читача&lt;/a&gt;
+    &lt;nav id="menu" aria-label="Головне меню"&gt;
+      &lt;a href="../index.html"&gt;Головна&lt;/a&gt;
+      &lt;a href="../appWEB/index.html"&gt;Каталог&lt;/a&gt;
+      &lt;a href="../LR7/index.html"&gt;Галерея&lt;/a&gt;
+      &lt;a href="../LR7/2-form.html"&gt;Відгук&lt;/a&gt;
+      &lt;a href="../appRECORD/index.html" aria-current="page"&gt;Звіти&lt;/a&gt;
+      &lt;a href="../INDEPENDENT/index.html"&gt;Резюме&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"&gt;
+      &lt;svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"&gt;&lt;path d="M3 6h18M3 12h18M3 18h18"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class="wrap lab-layout" id="main"&gt;
+  &lt;div class="lead"&gt;
+    &lt;div&gt;&lt;p class="eyebrow"&gt;Лабораторна робота №3&lt;/p&gt;&lt;h1&gt;Варіанти верстки&lt;/h1&gt;&lt;/div&gt;
+    &lt;a class="button ghost" href="index.html#lab3"&gt;До звіту №3 →&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class="adjust"&gt;
+    &lt;label for="width"&gt;Ширина контейнера &lt;output for="width" id="width-value"&gt;100%&lt;/output&gt;&lt;/label&gt;
+    &lt;input id="width" type="range" min="40" max="100" step="5" value="100"&gt;
+    &lt;button class="ghost" id="reset"&gt;Скинути&lt;/button&gt;
+    &lt;nav class="tools" aria-label="Види верстки"&gt;&lt;a href="#table"&gt;Таблиця&lt;/a&gt;&lt;a href="#float"&gt;Float&lt;/a&gt;&lt;a href="#flex"&gt;Flexbox&lt;/a&gt;&lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;section id="table" class="layout-section"&gt;
+    &lt;p class="eyebrow"&gt;01 · Варіант 2&lt;/p&gt;&lt;h2&gt;Таблична верстка&lt;/h2&gt;
+    &lt;p class="dim"&gt;Змініть ширину повзунком. Фіксована таблиця зберігає розмір, а гумова займає всю доступну ширину.&lt;/p&gt;
+    &lt;div class="example"&gt;
+          &lt;h3&gt;Фіксована&lt;span&gt;650 px&lt;/span&gt;&lt;/h3&gt;
+          &lt;div class="viewport"&gt;
+            &lt;div class="demo" tabindex="0" role="region" aria-label="Фіксована верстка"&gt;&lt;table class="layout-table fixed"&gt;&lt;tr&gt;&lt;td class="yellow" colspan="3"&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="blue" rowspan="2"&gt;2&lt;/td&gt;&lt;td class="red" colspan="2"&gt;Блок&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="white"&gt;3&lt;/td&gt;&lt;td class="blue"&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="yellow" colspan="3"&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;&lt;div class="example"&gt;
+          &lt;h3&gt;Гумова&lt;span&gt;100%&lt;/span&gt;&lt;/h3&gt;
+          &lt;div class="viewport"&gt;
+            &lt;div class="demo" tabindex="0" role="region" aria-label="Гумова верстка"&gt;&lt;table class="layout-table fluid"&gt;&lt;tr&gt;&lt;td class="yellow" colspan="3"&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="blue" rowspan="2"&gt;2&lt;/td&gt;&lt;td class="red" colspan="2"&gt;Блок&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="white"&gt;3&lt;/td&gt;&lt;td class="blue"&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="yellow" colspan="3"&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section id="float" class="layout-section"&gt;
+    &lt;p class="eyebrow"&gt;02 · Варіант 3&lt;/p&gt;&lt;h2&gt;Блокова верстка&lt;/h2&gt;
+    &lt;p class="dim"&gt;Лівий блок займає чверть рядка. Властивість float притискає колонки до країв, а clear переносить нижній блок під обидві колонки.&lt;/p&gt;
+    &lt;div class="example"&gt;
+          &lt;h3&gt;Фіксована&lt;span&gt;650 px&lt;/span&gt;&lt;/h3&gt;
+          &lt;div class="viewport"&gt;
+            &lt;div class="demo" tabindex="0" role="region" aria-label="Фіксована верстка"&gt;&lt;div class="floats fixed"&gt;&lt;div class="yellow"&gt;1&lt;/div&gt;&lt;div class="blue side"&gt;2&lt;/div&gt;&lt;div class="right"&gt;&lt;div class="red"&gt;Блок&lt;/div&gt;&lt;div class="row"&gt;&lt;div class="white"&gt;3&lt;div class="red"&gt; &lt;/div&gt;&lt;/div&gt;&lt;div class="blue"&gt;4&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="yellow footer"&gt;5&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;&lt;div class="example"&gt;
+          &lt;h3&gt;Гумова&lt;span&gt;100%&lt;/span&gt;&lt;/h3&gt;
+          &lt;div class="viewport"&gt;
+            &lt;div class="demo" tabindex="0" role="region" aria-label="Гумова верстка"&gt;&lt;div class="floats fluid"&gt;&lt;div class="yellow"&gt;1&lt;/div&gt;&lt;div class="blue side"&gt;2&lt;/div&gt;&lt;div class="right"&gt;&lt;div class="red"&gt;Блок&lt;/div&gt;&lt;div class="row"&gt;&lt;div class="white"&gt;3&lt;div class="red"&gt; &lt;/div&gt;&lt;/div&gt;&lt;div class="blue"&gt;4&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="yellow footer"&gt;5&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section id="flex" class="layout-section"&gt;
+    &lt;p class="eyebrow"&gt;03 · Flexbox · Варіант 2&lt;/p&gt;&lt;h2&gt;Професія Java-розробника&lt;/h2&gt;
+    &lt;p class="dim"&gt;Коли місця замало, картки переносяться на наступний рядок завдяки flex-wrap.&lt;/p&gt;
+    &lt;div class="viewport"&gt;&lt;div class="flex-demo"&gt;&lt;article&gt;&lt;img src="../assets/misto-small.webp" alt="Вечірнє місто над Дніпром у променях сонця" width="720" height="480"&gt;&lt;div&gt;&lt;p class="eyebrow"&gt;Модуль 01&lt;/p&gt;&lt;h3&gt;Основи Java&lt;/h3&gt;&lt;p class="dim"&gt;Умови, цикли й масиви для пошуку в каталозі.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+&lt;article&gt;&lt;img src="../assets/tyhrolovy-small.webp" alt="Тигр серед густих заростей тайги" width="720" height="480"&gt;&lt;div&gt;&lt;p class="eyebrow"&gt;Модуль 02&lt;/p&gt;&lt;h3&gt;Об’єктне програмування&lt;/h3&gt;&lt;p class="dim"&gt;Класи для опису книжки, читача й замовлення.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+&lt;article&gt;&lt;img src="../assets/lisova-small.webp" alt="Місяць і вербові гілки над лісовим озером" width="720" height="480"&gt;&lt;div&gt;&lt;p class="eyebrow"&gt;Модуль 03&lt;/p&gt;&lt;h3&gt;Вебзастосунки&lt;/h3&gt;&lt;p class="dim"&gt;Маршрути для перегляду видань і запитів.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+&lt;article&gt;&lt;img src="../assets/intermezzo-small.webp" alt="Сонце над хвилями золотого збіжжя" width="720" height="480"&gt;&lt;div&gt;&lt;p class="eyebrow"&gt;Модуль 04&lt;/p&gt;&lt;h3&gt;Бази даних&lt;/h3&gt;&lt;p class="dim"&gt;Таблиці для обліку книжок та їх видачі.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer class="wrap"&gt;&lt;span&gt;Ростислав Пастушенко · ІС-44 &lt;span class="sep"&gt;/&lt;/span&gt; КПІ ім. Ігоря Сікорського&lt;/span&gt;
+  &lt;a href="../appWEB/about.html"&gt;Про клуб&lt;/a&gt;&lt;a href="../appRECORD/index.html"&gt;Звіти №1–7&lt;/a&gt;&lt;a href="#top"&gt;Угору ↑&lt;/a&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<details><summary>appRECORD/layout.css</summary><pre><code>.lab-layout{--size:100%}
+.adjust{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#e8ede1;border:1px solid #d5dacd;position:sticky;top:8px;z-index:1;padding:13px 20px;border-radius:12px}
+.adjust label{font-size:.92rem;font-weight:730}
+.adjust output{display:inline-block;color:var(--accent);min-width:50px;margin-left:6px}
+.adjust input{flex:1;accent-color:var(--ink);padding:0;cursor:ew-resize}
+.adjust button{min-height:36px;padding:8px 13px;font-size:.85rem}
+.adjust nav{margin-left:auto}
+.layout-section{margin-top:42px;scroll-margin-top:82px}
+.layout-section + .layout-section{border-top:1px solid var(--line);padding-top:35px}
+.layout-section .dim{max-width:76ch}
+.example{margin:27px 0}
+.example h3{display:flex;align-items:center;justify-content:space-between;font-size:1.13rem;margin-bottom:10px}
+.example h3 span{font:740 .88rem Manrope,sans-serif;color:var(--muted)}
+.viewport{padding:16px;border:1px solid var(--line);border-radius:11px;background:radial-gradient(#bed0be .85px,transparent 1px) 0 0/14px 14px,#eef0e7}
+.demo,.flex-demo{width:var(--size);overflow:auto;border-radius:5px}
+.fixed{width:650px}
+.fluid{width:100%}
+.yellow{background:#ffcf35}
+.blue{background:#315edc;color:white}
+.red{background:#ef5151;color:#2d1010}
+.white{background:white}
+.layout-table{border-collapse:collapse;table-layout:fixed}
+.layout-table td,.floats :is(.yellow,.red,.blue,.white){text-align:center;padding:11px 1px;font-weight:800;border:2px solid #20312d}
+.floats{overflow:hidden}
+.floats .side{float:left;width:25%;min-height:183px}
+.floats .right{float:right;width:75%}
+.floats .row{display:flex}
+.floats .row&gt;*{flex:1;min-height:132px}
+.floats .row .red{margin:28px 8% 0}
+.floats .footer{clear:both}
+#flex .viewport{margin-top:24px;padding:0;border:0;background:transparent}
+.flex-demo{display:flex;gap:16px;flex-wrap:wrap}
+.flex-demo article{flex:1 1 198px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.flex-demo img{width:100%;height:auto;aspect-ratio:1.88;object-fit:cover}
+.flex-demo article&gt;div{padding:18px}
+.flex-demo h3{font-size:clamp(1.05rem,1.8vw,1.4rem)}
+.flex-demo .dim{font-size:.92rem;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:720px){
+  .adjust{gap:7px 12px;padding:12px;top:0}
+  .adjust nav{display:none}
+  .adjust label{flex-basis:100%}
+  .layout-section{scroll-margin-top:100px;margin-top:26px}
+  .viewport{padding:8px}
+  .demo{font-size:.85rem}
+  .flex-demo article&gt;div{padding:12px}
+  .flex-demo article p{overflow-wrap:anywhere}
+}</code></pre></details>
+<details><summary>appRECORD/layout.js</summary><pre><code>const slider = document.querySelector("#width");
+function resizeContainer() {
+  const size = slider.value + "%";
+  document.querySelector(".lab-layout").style.setProperty("--size", size);
+  document.querySelector("#width-value").value = size;
+}
+slider.addEventListener("input", resizeContainer);
+document.querySelector("#reset").addEventListener("click", () =&gt; {
+  slider.value = 100;
+  resizeContainer();
+});</code></pre></details>
+<details><summary>appWEB/shelf.css</summary><pre><code>#openCart{padding:9px 14px}
+#counter{background:#f9efd6;color:var(--ink);border-radius:24px;padding:2px 6px;min-width:24px;text-align:center}
+.search{display:flex;align-items:center;gap:12px;border-radius:8px;min-width:min(100%,296px);border:1px solid #adbaae;background:var(--white);padding:0 12px}
+.search input{background:none;border:none;padding-left:0;width:100%;outline:0}
+.search:focus-within{outline:2px solid var(--accent)}
+#catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.volume{min-width:0}
+.bookLink{border:0;background:transparent;color:inherit;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:0;gap:0;text-align:left}
+.bookLink:hover{background:transparent}
+.paper{background:var(--tint);display:grid;place-items:center;aspect-ratio:1.13;width:100%;border-radius:11px;overflow:hidden}
+.cover{background:#fffaf0;width:51%;aspect-ratio:.69;height:auto;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding-top:8%;color:#122e2b;box-shadow:-1px 2px 0 #fefbf3,-3px 4px 0 #bdaf9b,-4px 6px 0 #fffaf0,0 13px 20px #31271336;position:relative;container-type:inline-size;transition:transform .25s ease;text-align:center}
+.cover:before{content:"";position:absolute;inset:0 auto 0 0;width:8%;background:linear-gradient(90deg,#59493455,transparent 52%,#6e56331a 78%,transparent)}
+.cover b{font:600 11cqw/1.05 var(--serif);width:94%;margin-inline:auto;letter-spacing:-.04em}
+.cover small{font:760 5.2cqw/1.25 Manrope,Arial,sans-serif;letter-spacing:.02em;width:92%}
+.cover img{display:block;width:100%;height:57%;object-fit:cover}
+.bookLink:hover .cover{transform:translateY(-5px) rotate(-1.3deg)}
+.bookLink:hover .title{text-decoration:underline;text-underline-offset:4px}
+.title{font:600 clamp(1.25rem,2vw,1.53rem)/1.28 var(--serif);margin:18px 0 5px}
+.author{font-weight:550;line-height:1.5;color:var(--muted)}
+.action{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:17px;font-size:.88rem}
+.action button{padding:8px 13px;min-height:40px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:32px;padding-top:22px;font-size:.92rem}
+.pager nav{display:flex;gap:6px;flex-wrap:wrap}
+.pager button{padding:7px;min-height:39px;min-width:39px}
+dialog{background:var(--white);color:inherit;width:min(594px,92%);max-height:90vh;border:none;border-radius:16px;padding:36px 32px;box-shadow:0 20px 70px #11282244}
+dialog::backdrop{background:#0d211ee0}
+dialog .dismiss{position:absolute;top:10px;right:10px;background:var(--white);color:var(--ink);border:0;padding:0;width:40px;min-height:40px;border-radius:100%;font-size:26px}
+dialog .dismiss:hover{background:var(--leaf)}
+#bookDialog{width:min(760px,94%);padding:0}
+#bookInfo{display:grid;grid-template-columns:40% 1fr}
+#bookInfo .paper{height:100%;aspect-ratio:auto;border-radius:0}
+#bookInfo .cover{width:63%}
+.description{padding:46px 32px 32px}
+.description p:not(.eyebrow){margin:12px 0 18px}
+#cartList{list-style:none;padding:0;max-height:36vh;overflow:auto}
+#cartList li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:16px 0}
+#cartList b{flex:1;min-width:140px}
+#cartList button{min-width:33px;padding:4px 8px;min-height:34px}
+#cartList button:last-child{font-size:.8rem;color:var(--accent)}
+#cartSummary{margin-bottom:20px}
+#request{margin-top:20px;padding:14px;background:var(--leaf);border-radius:8px}
+#message:not(:empty){position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 22px;max-width:92vw;width:max-content;border-radius:10px;box-shadow:0 8px 20px #21362726;pointer-events:none}
+footer.wrap{margin-top:30px}
+@media(max-width:900px){#catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.top{gap:12px}.top .brand{margin-right:auto}.search{width:100%}.pager{justify-content:center}.pager nav{width:100%;justify-content:center}}
+@media(max-width:600px){
+  #catalog,#bookInfo{grid-template-columns:1fr}
+  .paper{aspect-ratio:1.22}.cover{width:46%}.title{margin-top:13px}
+  .action{margin-top:10px}#openCart{font-size:.85rem;padding:8px;gap:5px}
+  #bookInfo .paper{height:190px}#bookInfo .cover{width:107px}
+  .description,dialog{padding:24px 18px}#cartList b{min-width:100%}
+}
+@media(max-width:350px){.top .brand{font-size:1rem}#openCart svg{display:none}}
+
+#quick form{margin-top:20px}
+#quick label{font-size:.9rem}
+#quick select{max-width:100%;margin-top:6px}
+#quick button{margin-top:0}
+#availability .stack{min-width:0}
+@media(min-width:751px){.catalog-lead{align-items:center}}
+@media(max-width:900px){.top{gap:7px}.top .brand{margin-right:auto}.top nav{order:6}}
+@media(max-width:410px){#openCart svg{display:none}.top{gap:5px}}
+@media(max-width:365px){#openCart{padding:7px 5px}}</code></pre></details>
+<details><summary>assets/nav.js</summary><pre><code>const menuButton = document.querySelector(".burger");
+const siteLinks = document.querySelector("#menu");
+function toggleMenu(show) {
+  siteLinks.classList.toggle("open", show);
+  menuButton.setAttribute("aria-expanded", String(show));
+}
+document.documentElement.classList.add("js");
+menuButton.addEventListener("click", () =&gt; toggleMenu(!siteLinks.classList.contains("open")));
+document.addEventListener("keydown", event =&gt; {
+  if (event.key === "Escape" &amp;&amp; siteLinks.classList.contains("open")) {
+    toggleMenu(false);
+    menuButton.focus();
+  }
+});
+document.addEventListener("click", event =&gt; {
+  if (!menuButton.contains(event.target)) toggleMenu(false);
+});</code></pre></details>
+      </div>
+    </section>
+    <section class="end">
+      <h2>Висновки</h2><p>Фіксована ширина потребує локального прокручування на вузькому екрані. Гумова таблиця підлаштовується під контейнер, а Flexbox дозволяє змінювати кількість карток у рядку без зміни HTML.</p>
+      <div class="flow"><a href="../index.html#labs">← Усі роботи</a>
+      <a href="../appRECORD/index.html#lab4">До роботи №4 →</a></div>
+    </section>
+  </article>
+  <article class="report" data-lab="4" hidden>
+    <header class="report-head">
+      <div>
+        <p class="eyebrow">Лабораторна робота №4 · JavaScript</p>
+        <h1>Основи JavaScript у HTML-документі</h1>
+        <p class="dim">Ростислав Пастушенко · ІС-44 · Варіант 2</p>
+        <nav class="flow" aria-label="Демонстрація"><a href="../LR/index.html#lab4" class="button">Виконати вправи →</a><a href="../appWEB/index.html#login" class="under">Вхід до клубу</a></nav>
+      </div>
+      <img src="../assets/intermezzo-small.webp" alt="Сонце над хвилями золотого збіжжя" width="720" height="480">
+    </header>
+    <section class="unit">
+      <p class="eyebrow">01 · Завдання</p>
+      <h2>Мета роботи</h2>
+      <p>Реалізувати діалог із користувачем, обчислення, операції з масивами, динамічне меню й перевірку форми. Номер у списку 12, для завдань 7 і 9 використано варіант 2.</p>
+      <ol>
+  <li><b>Завдання 1–3.</b> Час перевіряється у форматі ГГ:ХХ. Чверті починаються з хвилин 00, 15, 30 і 45. День тижня вибирає оператор <code>switch</code>. Для трьох навчальних логінів перевіряється пароль.</li>
+  <li><b>Завдання 4–6.</b> Ціна 100 і доставка 20 дають 120 кредитів. На три дроїди по 100 кредитів бракує балансу 200, а 400 достатньо. Виклик <code>makeArray([1,2], [3,4], 3)</code> повертає [1,2,3].</li>
+  <li><b>Завдання 7–8.</b> Обробляю числа за індексами, визначаю максимум усього масиву та мінімум серед елементів із непарними індексами. Матрицю перетворюю в одновимірний масив і вставляю 25 після другого елемента.</li>
+  <li><b>Завдання 9–10.</b> З одного масиву формую горизонтальне й вертикальне меню. Для тестування входу до клубу використовую логін <code>User1</code> і пароль <code>book123</code>.</li>
+</ol>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">02 · Перевірка</p>
+      <h2>Результат у браузері</h2>
+      <figure><a href="../assets/lab4.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/lab4.webp" alt="Рис. 1. Розрахунок вартості доставки."></a><figcaption>Рис. 1. Розрахунок вартості доставки.</figcaption></figure>
+<figure><a href="../assets/menu.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/menu.webp" alt="Рис. 2. Два меню зі спільного масиву даних."></a><figcaption>Рис. 2. Два меню зі спільного масиву даних.</figcaption></figure>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">03 · Лістинг</p>
+      <h2>Код програми</h2>
+      <div class="files">
+        <details><summary>LR/js/lesson-4.js</summary><pre><code>// Завдання 1–3. Показуємо відповідь і в діалоговому вікні, і на сторінці.
+function answer(value) {
+  log(value);
+  alert(value);
+}
+function task1() {
+  const hour = prompt("Час ГГ:ХХ");
+  console.log("Час: " + hour);
+  if (!hour || !/^([01]\d|2[0-3]):[0-5]\d$/.test(hour)) return answer("Некоректний час");
+  const minute = Number(hour.split(":")[1]);
+  answer("Чверть години: " + (Math.floor(minute / 15) + 1));
+}
+function task2() {
+  const day = prompt("День 1–7");
+  let finish;
+  switch (day) {
+    case "1": finish = "Понеділок"; break;
+    case "2": finish = "Вівторок"; break;
+    case "3": finish = "Середа"; break;
+    case "4": finish = "Четвер"; break;
+    case "5": finish = "П’ятниця"; break;
+    case "6": finish = "Субота"; break;
+    case "7": finish = "Неділя"; break;
+    default: finish = "Помилка";
+  }
+  answer(finish);
+}
+function task3() {
+  const users = { User1: "book123", User2: "pass222", User3: "pass333" };
+  let name = prompt("Логін User1–User3");
+  if (!name) name = prompt("Повторіть логін");
+  if (!name) return answer("Cancelled");
+  if (!Object.hasOwn(users, name)) return answer("I don't know you");
+  const password = prompt("Пароль");
+  answer(password === users[name] ? "Hello, " + name : "Incorrect password");
+}
+
+// Завдання 4–6. Функції повертають результат, виведення виконує bench.js.
+function getShippingMessage(country, price, deliveryFee) {
+  return "Shipping to " + country + " will cost " + (price + deliveryFee) + " credits";
+}
+function makeTransaction(quantity, pricePerDroid, customerCredits) {
+  const totalPrice = quantity * pricePerDroid;
+  if (totalPrice &gt; customerCredits) return "Insufficient funds!";
+  return "You ordered " + quantity + " droids worth " + totalPrice + " credits!";
+}
+function makeArray(firstArray, secondArray, maxLength) {
+  return firstArray.concat(secondArray).slice(0, maxLength);
+}
+
+// Завдання 7. Варіант 2.
+function analyzeArray(a) {
+  const evenValues = a.filter((_, i) =&gt; i % 2 === 0);
+  const max = Math.max(...a);
+  const minOdd = Math.min(...a.filter((_, i) =&gt; i % 2 === 1));
+  return {
+    sum: evenValues.reduce((sum, n) =&gt; sum + n, 0),
+    max, maxIndex: a.indexOf(max),
+    minOdd, minOddIndex: a.findIndex((n, i) =&gt; i % 2 === 1 &amp;&amp; n === minOdd),
+    sorted: [...a].sort((x, y) =&gt; x - y)
+  };
+}
+const randomNumber = () =&gt; Math.floor(Math.random() * 41) - 20;
+function task7() {
+  const n = Number(prompt("Кількість елементів (2–100)", "6"));
+  if (!Number.isInteger(n) || n &lt; 2 || n &gt; 100) return log("Некоректна кількість");
+  const input = Array.from({ length: n }, randomNumber);
+  log({ input, ...analyzeArray(input) });
+}
+
+// Завдання 8. Вставлення 25 після другого елемента матриці.
+function task8() {
+  const matrix = Array.from({ length: 2 }, () =&gt; Array.from({ length: 4 }, randomNumber));
+  const result = matrix.flat();
+  const first = result[0];
+  const last = result.at(-1);
+  result.splice(2, 0, 25);
+  log({ matrix, first, last, result });
+}
+
+// Завдання 9. Два меню формуються з одного масиву.
+const menu = [
+  { title: "Каталог", items: [["Книги", "../appWEB/index.html"], ["Про клуб", "../appWEB/about.html"]] },
+  { title: "Роботи", items: [["Звіт", "../appRECORD/index.html"], ["Резюме", "../INDEPENDENT/index.html"]] }
+];
+function renderMenus() {
+  for (const target of document.querySelectorAll("[data-menu]")) {
+    target.replaceChildren();
+    for (const item of menu) {
+      const group = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = item.title;
+      group.append(summary);
+      for (const [label, url] of item.items) {
+        const a = document.createElement("a");
+        a.textContent = label;
+        a.href = url;
+        group.append(a);
+      }
+      target.append(group);
+    }
+  }
+}
+// Завдання 10. Форма входу в appWEB/index.html, обробник у appWEB/js/catalog.js.</code></pre></details>
+<details><summary>LR/index.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang="uk" id="top"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;ЛР №4–5 · JavaScript · Полиця читача&lt;/title&gt;
+  &lt;link rel="icon" href="../assets/mark.svg"&gt;
+  &lt;link rel="stylesheet" href="../appWEB/style.css"&gt;
+  &lt;link rel="stylesheet" href="../LR/work.css"&gt;
+  &lt;script defer src="../assets/nav.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../LR/js/lesson-4.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../LR/js/lesson-5.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../LR/js/bench.js"&gt;&lt;/script&gt;
+  
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip"&gt;Перейти до змісту&lt;/a&gt;
+  &lt;header class="top wrap"&gt;
+    &lt;a class="brand" href="../index.html"&gt;Полиця читача&lt;/a&gt;
+    &lt;nav id="menu" aria-label="Головне меню"&gt;
+      &lt;a href="../index.html"&gt;Головна&lt;/a&gt;
+      &lt;a href="../appWEB/index.html"&gt;Каталог&lt;/a&gt;
+      &lt;a href="../LR7/index.html"&gt;Галерея&lt;/a&gt;
+      &lt;a href="../LR7/2-form.html"&gt;Відгук&lt;/a&gt;
+      &lt;a href="../appRECORD/index.html" aria-current="page"&gt;Звіти&lt;/a&gt;
+      &lt;a href="../INDEPENDENT/index.html"&gt;Резюме&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"&gt;
+      &lt;svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"&gt;&lt;path d="M3 6h18M3 12h18M3 18h18"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class="wrap " id="main"&gt;
+  &lt;span id="lab4" class="start-anchor"&gt;&lt;/span&gt;&lt;span id="lab5" class="start-anchor"&gt;&lt;/span&gt;
+  &lt;div class="lead"&gt;
+    &lt;div&gt;&lt;p class="eyebrow"&gt;Практикум · Варіант 2&lt;/p&gt;&lt;h1&gt;JavaScript&lt;/h1&gt;&lt;/div&gt;
+    &lt;nav class="tabs" aria-label="Лабораторні з JavaScript"&gt;
+      &lt;a href="#lab4" data-tab="lab4"&gt;№4 · Основи&lt;/a&gt;&lt;a href="#lab5" data-tab="lab5"&gt;№5 · Об’єкти&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div class="bench"&gt;
+    &lt;aside&gt;&lt;div class="task-list" aria-label="Завдання"&gt;&lt;/div&gt;
+      &lt;a href="../appRECORD/index.html#lab4" id="to-report" class="under"&gt;До звіту №4 →&lt;/a&gt;
+    &lt;/aside&gt;
+    &lt;div class="workspace"&gt;
+      &lt;section class="panel work"&gt;
+    &lt;article data-work="4" data-item="1" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 01 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Чверть години&lt;/h2&gt;&lt;p class="dim"&gt;Введіть час у форматі ГГ:ХХ, наприклад 13:24. Скрипт визначить чверть години за хвилинами.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="2" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 02 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;День тижня&lt;/h2&gt;&lt;p class="dim"&gt;Введіть число від 1 до 7. Конструкція switch вибере відповідний день тижня.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="3" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 03 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Перевірка логіна&lt;/h2&gt;&lt;p class="dim"&gt;Спробуйте тестову пару User1 і book123. Скрипт запитає логін і пароль в окремих вікнах.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="4" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 04 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Вартість доставки&lt;/h2&gt;&lt;p class="dim"&gt;Укажіть країну, ціну й доставку. Функція getShippingMessage додає обидві суми.&lt;/p&gt;
+      &lt;form class="inputs"&gt;&lt;label&gt;Країна&lt;input required type="text" name="country" value="Україна" &gt;&lt;/label&gt;&lt;label&gt;Ціна&lt;input required type="number" name="price" value="100" min="0" step="1"&gt;&lt;/label&gt;&lt;label&gt;Доставка&lt;input required type="number" name="fee" value="20" min="0" step="1"&gt;&lt;/label&gt;&lt;button&gt;Обчислити →&lt;/button&gt;&lt;/form&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="5" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 05 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Купівля дроїдів&lt;/h2&gt;&lt;p class="dim"&gt;Змініть суму кредитів, щоб перевірити обидві відповіді функції makeTransaction.&lt;/p&gt;
+      &lt;form class="inputs"&gt;&lt;label&gt;Кількість&lt;input required type="number" name="amount" value="3" min="1"&gt;&lt;/label&gt;&lt;label&gt;Ціна одного&lt;input required type="number" name="unit" value="100" min="0" step="1"&gt;&lt;/label&gt;&lt;label&gt;Кредити&lt;input required type="number" name="balance" value="200" min="0" step="1"&gt;&lt;/label&gt;&lt;button&gt;Обчислити →&lt;/button&gt;&lt;/form&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="6" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 06 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Об’єднання масивів&lt;/h2&gt;&lt;p class="dim"&gt;Введіть числа через кому. Функція makeArray об’єднає два масиви й обмежить довжину результату.&lt;/p&gt;
+      &lt;form class="inputs"&gt;&lt;label&gt;Масив А&lt;input required type="text" name="first" value="1, 2" &gt;&lt;/label&gt;&lt;label&gt;Масив Б&lt;input required type="text" name="second" value="3, 4" &gt;&lt;/label&gt;&lt;label&gt;Довжина&lt;input required type="number" name="limit" value="3" min="0" step="1"&gt;&lt;/label&gt;&lt;button&gt;Обчислити →&lt;/button&gt;&lt;/form&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="7" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 07 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Обробка масиву&lt;/h2&gt;&lt;p class="dim"&gt;Виберіть кількість випадкових чисел від 2 до 100. Знайдемо суму за парними індексами, максимум і мінімум за непарними індексами, потім відсортуємо масив.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="8" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 08 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Матриця 2 × 4&lt;/h2&gt;&lt;p class="dim"&gt;Створимо матрицю, знайдемо перший і останній елементи, вставимо число 25 після другого елемента.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="9" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 09 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Динамічне меню&lt;/h2&gt;&lt;p class="dim"&gt;Два меню побудовано з одного масиву. Розгорніть пункт, щоб побачити вкладені посилання.&lt;/p&gt;
+      &lt;div class="menus"&gt;&lt;h3&gt;Горизонтальне меню&lt;/h3&gt;&lt;div data-menu class="rowmenu"&gt;&lt;/div&gt;
+  &lt;h3&gt;Вертикальне меню&lt;/h3&gt;&lt;div data-menu&gt;&lt;/div&gt;&lt;/div&gt;&lt;button type="button" data-run&gt;Побудувати знову&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="10" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 10 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Вхід до клубу&lt;/h2&gt;&lt;p class="dim"&gt;Навчальна форма перевіряє логін і пароль у каталозі. Введіть User1 і book123, потім спробуйте одну неправильну пару.&lt;/p&gt;
+      &lt;a class="button" href="../appWEB/index.html#login"&gt;До форми входу →&lt;/a&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="1" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 01 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Властивості об’єкта&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 8. Отримуємо назву й автора книжки, потім значення зарплати працівниці за динамічним ключем.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="2" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 02 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Методи об’єкта&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 9. Перетворюємо властивості товару на масив значень та створюємо об’єкт із пар ключа й значення.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="3" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 03 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Масив об’єктів&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 6. Виводимо імена, вік і групи п’яти студентів та змінюємо оцінку Олени з 75 на 85.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="4" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 04 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Деструктуризація&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 6, 9. Вибираємо дані користувача, дві назви з масиву книжок та ім’я директора з вкладеного об’єкта.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="5" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 05 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Функції зворотного виклику&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 9. Обчислюємо суму, різницю, добуток і частку чисел 8 і 2, а також квадрати 2, 3 та 4.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="6" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 06 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Стрілочні функції&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 7. Обчислюємо квадрати 5 та 8, формуємо привітання з іменем і без нього.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="7" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 07 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Стрілочні колбеки&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 4, 10. Виконуємо три дії над числами 5 і 3. Через дві секунди з’явиться додаткове повідомлення.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="8" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 08 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Методи масивів&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 6, 9. Збільшуємо ціни на 20% через map, перевіряємо наявність через some та об’єднуємо предмети за допомогою flatMap.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="9" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 09 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Реєстрація&lt;/h2&gt;&lt;p class="dim"&gt;Вправа 10. Перевіряємо два поля й викликаємо функцію успіху або помилки. Введіть навчальні дані.&lt;/p&gt;
+      &lt;form class="inputs" id="registration" novalidate autocomplete="off"&gt;
+    &lt;label&gt;Ім’я&lt;input name="name" required placeholder="Іван"&gt;&lt;/label&gt;
+    &lt;label&gt;Електронна пошта&lt;input type="email" name="email" required placeholder="reader@example.org"&gt;&lt;/label&gt;
+    &lt;button&gt;Реєстрація&lt;/button&gt;
+  &lt;/form&gt;
+    &lt;/article&gt;
+      &lt;button class="ghost" hidden type="button" id="run-all"&gt;Виконати всі вправи №5&lt;/button&gt;
+      &lt;/section&gt;
+      &lt;section class="terminal" aria-label="Вивід"&gt;
+        &lt;div&gt;&lt;h3&gt;Результат&lt;/h3&gt;&lt;button class="ghost" id="empty-log"&gt;Очистити&lt;/button&gt;&lt;/div&gt;
+        &lt;pre id="output" role="log" tabindex="0" aria-live="polite"&gt;&lt;/pre&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;footer class="wrap"&gt;&lt;span&gt;Ростислав Пастушенко · ІС-44 &lt;span class="sep"&gt;/&lt;/span&gt; КПІ ім. Ігоря Сікорського&lt;/span&gt;
+  &lt;a href="../appWEB/about.html"&gt;Про клуб&lt;/a&gt;&lt;a href="../appRECORD/index.html"&gt;Звіти №1–7&lt;/a&gt;&lt;a href="#top"&gt;Угору ↑&lt;/a&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<details><summary>LR/js/bench.js</summary><pre><code>const output = document.querySelector("#output");
+const list = document.querySelector(".task-list");
+const articles = [...document.querySelectorAll("[data-work]")];
+const headings = articles.filter(item =&gt; item.dataset.work === "5")
+  .map(item =&gt; item.querySelector("h2").textContent);
+const report = document.querySelector("#to-report");
+const runAll = document.querySelector("#run-all");
+let lesson;
+let currentItem;
+
+function log(value) {
+  console.log(value);
+  let text = typeof value === "string" ? value : JSON.stringify(value);
+  if (text.length &gt; 72 &amp;&amp; typeof value === "object") text = JSON.stringify(value, null, 2);
+  output.textContent += text + "\n";
+  output.scrollTop = output.scrollHeight;
+}
+function clearLog() {
+  clearTimeout(pendingMessage);
+  output.textContent = "";
+}
+function choose(number) {
+  clearLog();
+  currentItem = number;
+  for (const article of articles) {
+    article.hidden = Number(article.dataset.work) !== lesson || Number(article.dataset.item) !== number;
+  }
+  for (const button of list.children) {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.index) === number));
+  }
+  runAll.hidden = lesson !== 5;
+}
+function switchLesson() {
+  lesson = location.hash === "#lab5" ? 5 : 4;
+  for (const tab of document.querySelectorAll(".tabs a")) {
+    if (tab.dataset.tab === "lab" + lesson) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  report.href = "../appRECORD/index.html#lab" + lesson;
+  report.textContent = "До звіту №" + lesson + " →";
+  list.replaceChildren();
+  for (const item of articles.filter(a =&gt; a.dataset.work === String(lesson))) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.index = item.dataset.item;
+    const label = item.querySelector("h2").textContent;
+    button.innerHTML = "&lt;span&gt;" + item.dataset.item.padStart(2, "0") + "&lt;/span&gt;" + label;
+    button.addEventListener("click", () =&gt; choose(Number(item.dataset.item)));
+    list.append(button);
+  }
+  choose(1);
+  window.scrollTo(0,0);
+}
+
+for (const button of document.querySelectorAll("[data-run]")) {
+  button.addEventListener("click", () =&gt; {
+    clearLog();
+    if (lesson === 5) return exercises[currentItem - 1]();
+    const operations = { 1:task1, 2:task2, 3:task3, 7:task7, 8:task8, 9:renderMenus };
+    operations[currentItem]();
+    if (currentItem === 9) log("Побудовано два меню. Групи — Каталог, Роботи.");
+  });
+}
+function toArray(raw) {
+  const values = raw.split(",").map(value =&gt; value.trim());
+  if (values.some(value =&gt; value === "" || !Number.isFinite(Number(value)))) return null;
+  return values.map(Number);
+}
+for (const form of document.querySelectorAll(".inputs")) {
+  form.addEventListener("submit", event =&gt; {
+    event.preventDefault();
+    clearLog();
+    const x = Object.fromEntries(new FormData(form));
+    if (form.id === "registration") {
+      submitForm(x, user =&gt; log("Зареєстровано: " + user.name.trim()), message =&gt; log(message));
+      return;
+    }
+    if (currentItem === 4) {
+      if (!x.country.trim()) return log("Вкажіть країну");
+      log(getShippingMessage(x.country.trim(), +x.price, +x.fee));
+    } else if (currentItem === 5) {
+      log(makeTransaction(+x.amount, +x.unit, +x.balance));
+    } else {
+      const a = toArray(x.first);
+      const b = toArray(x.second);
+      if (!a || !b) return log("Перевірте числа та коми між ними");
+      log(makeArray(a, b, +x.limit));
+    }
+  });
+}
+runAll.addEventListener("click", () =&gt; { clearLog(); lesson5(); });
+document.querySelector("#empty-log").addEventListener("click", clearLog);
+window.addEventListener("hashchange", switchLesson);
+renderMenus();
+switchLesson();</code></pre></details>
+<details><summary>appWEB/js/catalog.js</summary><pre><code>const catalog = document.querySelector("#catalog");
+const bookDialog = document.querySelector("#bookDialog");
+const pages = document.querySelector("#pages");
+const search = document.querySelector("#search");
+const perPage = 3;
+let page = 1;
+
+function cover(book) {
+  return `&lt;span class="paper" style="--tint:${book.tint}"&gt;
+    &lt;span class="cover"&gt;
+      &lt;small&gt;${book.author}&lt;/small&gt;
+      &lt;b&gt;${book.title}&lt;/b&gt;
+      &lt;img src="${book.image}" alt="${book.art}"&gt;
+    &lt;/span&gt;
+  &lt;/span&gt;`;
+}
+
+function addButton(book) {
+  const full = (cart.get(book.id) ?? 0) &gt;= book.copies;
+  return `&lt;button data-add="${book.id}" ${full ? "disabled" : ""}&gt;
+    ${full ? "У кошику" : "+ У кошик"}
+  &lt;/button&gt;`;
+}
+
+// ЛР 7. Спочатку фільтруємо книги, потім вибираємо одну сторінку.
+function renderCatalog() {
+  const query = search.value.trim().toLocaleLowerCase("uk");
+  const matches = books.filter(book =&gt; book.matches(query));
+  const count = Math.ceil(matches.length / perPage);
+  page = Math.max(1, Math.min(page, count));
+  const start = (page - 1) * perPage;
+  const selection = matches.slice(start, start + perPage);
+  catalog.innerHTML = selection.map(book =&gt; `
+    &lt;article class="volume" data-id="${book.id}"&gt;
+      &lt;button class="bookLink" aria-haspopup="dialog" aria-label="Опис книги «${book.title}»"&gt;
+        ${cover(book)}
+        &lt;span class="title"&gt;${book.title}&lt;/span&gt;
+        &lt;span class="author"&gt;${book.author}&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class="action"&gt;
+        &lt;span class="dim"&gt;Примірників · ${book.copies}&lt;/span&gt;
+        ${addButton(book)}
+      &lt;/div&gt;
+    &lt;/article&gt;`).join("");
+
+  document.querySelector("#empty").hidden = matches.length &gt; 0;
+  document.querySelector("#range").textContent = matches.length
+    ? `Видання ${start + 1}–${start + selection.length} з ${matches.length}`
+    : "Збігів немає";
+  pages.hidden = count &lt; 2;
+  pages.innerHTML = `
+    &lt;button class="ghost" data-page="${page - 1}" aria-label="Попередня" ${page === 1 ? "disabled" : ""}&gt;←&lt;/button&gt;
+    ${Array.from({ length: count }, (_, i) =&gt;
+      `&lt;button data-page="${i+1}" ${i+1 === page ? 'aria-current="page"' : 'class="ghost"'}&gt;${i+1}&lt;/button&gt;`
+    ).join("")}
+    &lt;button class="ghost" data-page="${page + 1}" aria-label="Наступна" ${page &gt;= count ? "disabled" : ""}&gt;→&lt;/button&gt;`;
+}
+
+// ЛР 6. Обробник залишається на контейнері після зміни сторінки.
+catalog.addEventListener("click", event =&gt; {
+  const card = event.target.closest(".volume");
+  if (!card || !catalog.contains(card)) return;
+  const book = books.find(b =&gt; b.id === card.dataset.id);
+  if (event.target.closest("[data-add]")) {
+    addBook(book);
+    return;
+  }
+  if (!event.target.closest(".bookLink")) return;
+  showBook(book);
+});
+
+function showBook(book) {
+  document.querySelector("#bookInfo").innerHTML = `
+    ${cover(book)}
+    &lt;div class="description"&gt;
+      &lt;p class="eyebrow"&gt;${book.genre}&lt;/p&gt;
+      &lt;h2 id="bookName"&gt;${book.title}&lt;/h2&gt;
+      &lt;p class="dim"&gt;${book.author}&lt;/p&gt;
+      &lt;p&gt;${book.description}&lt;/p&gt;
+      ${addButton(book)}
+    &lt;/div&gt;`;
+  bookDialog.showModal();
+}
+
+bookDialog.addEventListener("click", event =&gt; {
+  const button = event.target.closest("[data-add]");
+  if (!button) return;
+  bookDialog.close();
+  addBook(books.find(book =&gt; book.id === button.dataset.add));
+});
+
+for (const dialog of document.querySelectorAll("dialog")) {
+  dialog.querySelector("[data-close]").addEventListener("click", () =&gt; dialog.close());
+  dialog.addEventListener("click", e =&gt; {
+    const box = dialog.getBoundingClientRect();
+    if (e.target === dialog &amp;&amp; (e.clientX &lt; box.left || e.clientX &gt; box.right ||
+        e.clientY &lt; box.top || e.clientY &gt; box.bottom)) dialog.close();
+  });
+}
+
+pages.addEventListener("click", event =&gt; {
+  const button = event.target.closest("[data-page]");
+  if (!button) return;
+  page = Number(button.dataset.page);
+  renderCatalog();
+  pages.querySelector('[aria-current="page"]').focus({ preventScroll: true });
+  if (catalog.getBoundingClientRect().top &lt; 0) catalog.scrollIntoView();
+});
+
+search.addEventListener("input", () =&gt; {
+  page = 1;
+  renderCatalog();
+});
+
+renderCatalog();
+
+// Збережено форму входу початкової версії клубу (ЛР №4).
+document.querySelector("#login").addEventListener("submit", event =&gt; {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const ok = data.get("user").trim() === "User1" &amp;&amp; data.get("password") === "book123";
+  const status = document.querySelector("#status");
+  status.dataset.ok = String(ok);
+  status.textContent = ok ? "Вхід успішний (демо)" : "Невірні дані";
+  event.currentTarget.elements.password.value = "";
+});
+
+// Перехід з ілюстрації на головній сторінці або з таблиці.
+const selectedId = new URLSearchParams(location.search).get("title");
+const selectedIndex = books.findIndex(book =&gt; book.id === selectedId);
+if (selectedIndex !== -1) {
+  page = Math.floor(selectedIndex / perPage) + 1;
+  renderCatalog();
+  showBook(books[selectedIndex]);
+  if (location.protocol !== "file:") history.replaceState(null, "", location.pathname + location.hash);
+}</code></pre></details>
+      </div>
+    </section>
+    <section class="end">
+      <h2>Висновки</h2><p>Числа з полів форми потрібно перетворювати до додавання, інакше рядки склеюються. Заміна даних під час перевірки показала обидві гілки умови для покупки та дію обмеження довжини масиву.</p>
+      <div class="flow"><a href="../index.html#labs">← Усі роботи</a>
+      <a href="../appRECORD/index.html#lab5">До роботи №5 →</a></div>
+    </section>
+  </article>
+  <article class="report" data-lab="5" hidden>
+    <header class="report-head">
+      <div>
+        <p class="eyebrow">Лабораторна робота №5 · JavaScript</p>
+        <h1>Об’єкти, колбеки та методи масивів</h1>
+        <p class="dim">Ростислав Пастушенко · ІС-44 · Варіант 2</p>
+        <nav class="flow" aria-label="Демонстрація"><a href="../LR/index.html#lab5" class="button">Виконати вправи →</a><a href="../LR/index.html#lab4" class="under">Попередня робота</a></nav>
+      </div>
+      <img src="../assets/perehresni-small.webp" alt="Дві звивисті стежки крізь пагорби" width="720" height="480">
+    </header>
+    <section class="unit">
+      <p class="eyebrow">01 · Завдання</p>
+      <h2>Мета роботи</h2>
+      <p>Навчитися працювати з властивостями об’єктів, деструктуризацією та функціями зворотного виклику. Перевірити перетворення колекцій на практичних прикладах.</p>
+      <ul>
+  <li><b>Об’єкт (2, 8), методи (2, 9).</b> Читаю назву й автора, вибираю зарплату за змінним ключем, використовую <code>Object.values</code> і <code>Object.fromEntries</code>.</li>
+  <li><b>Масив об’єктів (2, 6), деструктуризація (2, 6, 9).</b> Змінюю оцінку за ідентифікатором та вибираю дані користувача, двох книжок і директора компанії.</li>
+  <li><b>Колбеки (2, 9), стрілочні функції (2, 7), стрілочні колбеки (2, 4, 10).</b> Передаю арифметичну операцію як аргумент, обчислюю квадрати, створюю привітання. Відкладене повідомлення з’являється через дві секунди. Форма реєстрації окремо обробляє успіх і помилку.</li>
+  <li><b>Методи масивів (2, 6, 9).</b> Через <code>map</code> обчислюю ціни з надбавкою 20%. Метод <code>some</code> повертає true для відсутнього товару, а <code>flatMap</code> збирає HTML, CSS і JS в один список.</li>
+</ul>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">02 · Перевірка</p>
+      <h2>Результат у браузері</h2>
+      <figure><a href="../assets/lab5.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/lab5.webp" alt="Рис. 1. Квадрати чисел та привітання за замовчуванням."></a><figcaption>Рис. 1. Квадрати чисел та привітання за замовчуванням.</figcaption></figure>
+<figure><a href="../assets/enrol.webp" aria-label="Збільшити знімок"><img loading="lazy" src="../assets/enrol.webp" alt="Рис. 2. Виклик функції успіху після перевірки полів."></a><figcaption>Рис. 2. Виклик функції успіху після перевірки полів.</figcaption></figure>
+    </section>
+    <section class="unit">
+      <p class="eyebrow">03 · Лістинг</p>
+      <h2>Код програми</h2>
+      <div class="files">
+        <details><summary>LR/js/lesson-5.js</summary><pre><code>// ЛР №5. Кожну групу можна запустити окремо або виконати їх по черзі.
+const sampleBook = {
+  title: "Місто", author: "Підмогильний", year: 1928, genre: "роман", pages: 304
+};
+const calculate = (a, b, operation) =&gt; operation(a, b);
+let pendingMessage;
+
+const exercises = [
+  function objects() {
+    // Об’єкт. Вправи 2, 8.
+    const book = { ...sampleBook };
+    log([book.title, book.author]);
+    const employee = { name: "Олена", position: "редактор", salary: 24000 };
+    const propertyName = "salary";
+    log(employee[propertyName]);
+  },
+  function objectMethods() {
+    // Методи об’єкта. Вправи 2, 9.
+    const product = { title: "Книга", category: "література", price: 300, quantity: 2 };
+    log(Object.values(product));
+    log(Object.fromEntries([["name", "Іван"], ["age", 20], ["city", "Київ"]]));
+  },
+  function updateStudents() {
+    // Масив об’єктів. Вправи 2, 6.
+    const students = [
+      { id: 1, name: "Іван", age: 20, group: "ІС-44", grade: 90 },
+      { id: 2, name: "Олена", age: 19, group: "ІС-44", grade: 75 },
+      { id: 3, name: "Андрій", age: 20, group: "ІС-44", grade: 88 },
+      { id: 4, name: "Марія", age: 19, group: "ІС-44", grade: 95 },
+      { id: 5, name: "Олег", age: 20, group: "ІС-44", grade: 72 }
+    ];
+    for (const student of students) log([student.name, student.age, student.group].join(", "));
+    for (const student of students) {
+      if (student.id === 2) student.grade = 85;
+    }
+    log(students);
+  },
+  function destructuring() {
+    // Деструктуризація. Вправи 2, 6, 9.
+    const user = { name: "Олена", email: "demo@example.org", phone: "123" };
+    const { name: userName, email: userEmail } = user;
+    log([userName, userEmail]);
+    const books = [
+      sampleBook,
+      { title: "Тигролови", author: "Багряний", year: 1944 },
+      { title: "Лісова пісня", author: "Українка", year: 1911 }
+    ];
+    const [{ title: first, author }, { title: second }] = books;
+    log([first, second, author]);
+    const company = {
+      name: "Клуб", director: { firstName: "Іван", lastName: "Лісовий", position: "керівник" }
+    };
+    const { name: companyName, director: { firstName: directorName } } = company;
+    log([companyName, directorName]);
+  },
+  function callbacks() {
+    // Callback. Вправи 2, 9.
+    for (const operation of [(a,b) =&gt; a+b, (a,b) =&gt; a-b, (a,b) =&gt; a*b, (a,b) =&gt; a/b]) {
+      log(calculate(8, 2, operation));
+    }
+    function processArray(array, callback) {
+      for (const n of array) callback(n);
+    }
+    processArray([2, 3, 4], n =&gt; log(n*n));
+  },
+  function arrowFunctions() {
+    // Стрілочні функції. Вправи 2, 7.
+    const getSquare = n =&gt; n*n;
+    log([getSquare(5), getSquare(8)]);
+    const createGreeting = (name = "Гість") =&gt; "Вітаю, " + name + "!";
+    log([createGreeting(), createGreeting("Іван")]);
+  },
+  function arrowCallbacks() {
+    // Стрілочні callback. Вправи 2, 4, 10.
+    for (const operation of [(a,b) =&gt; a+b, (a,b) =&gt; a-b, (a,b) =&gt; a*b]) {
+      log(calculate(5, 3, operation));
+    }
+    pendingMessage = setTimeout(() =&gt; log("Навчання JavaScript продовжується!"), 2000);
+  },
+  function arrayMethods() {
+    // Перебираючі методи. Вправи 2, 6, 9.
+    const products = [
+      { name: "Книга", price: 300, available: true },
+      { name: "Зошит", price: 50, available: false }
+    ];
+    log(products);
+    log(products.map(p =&gt; ({ ...p, price: p.price * 1.2 })));
+    log(products.some(p =&gt; !p.available));
+    log([{ name: "Іван", subjects: ["HTML", "CSS"] }, { name: "Олена", subjects: ["JS"] }]
+      .flatMap(student =&gt; student.subjects));
+  }
+];
+
+function lesson5() {
+  exercises.forEach((exercise, index) =&gt; {
+    log("— " + headings[index] + " —");
+    exercise();
+  });
+}
+
+function submitForm(user, onSuccess, onError) {
+  if (!user.name.trim() || !user.email.trim()) return onError("Заповніть поля");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email.trim())) return onError("Перевірте адресу електронної пошти");
+  onSuccess(user);
+}</code></pre></details>
+<details><summary>LR/js/bench.js</summary><pre><code>const output = document.querySelector("#output");
+const list = document.querySelector(".task-list");
+const articles = [...document.querySelectorAll("[data-work]")];
+const headings = articles.filter(item =&gt; item.dataset.work === "5")
+  .map(item =&gt; item.querySelector("h2").textContent);
+const report = document.querySelector("#to-report");
+const runAll = document.querySelector("#run-all");
+let lesson;
+let currentItem;
+
+function log(value) {
+  console.log(value);
+  let text = typeof value === "string" ? value : JSON.stringify(value);
+  if (text.length &gt; 72 &amp;&amp; typeof value === "object") text = JSON.stringify(value, null, 2);
+  output.textContent += text + "\n";
+  output.scrollTop = output.scrollHeight;
+}
+function clearLog() {
+  clearTimeout(pendingMessage);
+  output.textContent = "";
+}
+function choose(number) {
+  clearLog();
+  currentItem = number;
+  for (const article of articles) {
+    article.hidden = Number(article.dataset.work) !== lesson || Number(article.dataset.item) !== number;
+  }
+  for (const button of list.children) {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.index) === number));
+  }
+  runAll.hidden = lesson !== 5;
+}
+function switchLesson() {
+  lesson = location.hash === "#lab5" ? 5 : 4;
+  for (const tab of document.querySelectorAll(".tabs a")) {
+    if (tab.dataset.tab === "lab" + lesson) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  report.href = "../appRECORD/index.html#lab" + lesson;
+  report.textContent = "До звіту №" + lesson + " →";
+  list.replaceChildren();
+  for (const item of articles.filter(a =&gt; a.dataset.work === String(lesson))) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.index = item.dataset.item;
+    const label = item.querySelector("h2").textContent;
+    button.innerHTML = "&lt;span&gt;" + item.dataset.item.padStart(2, "0") + "&lt;/span&gt;" + label;
+    button.addEventListener("click", () =&gt; choose(Number(item.dataset.item)));
+    list.append(button);
+  }
+  choose(1);
+  window.scrollTo(0,0);
+}
+
+for (const button of document.querySelectorAll("[data-run]")) {
+  button.addEventListener("click", () =&gt; {
+    clearLog();
+    if (lesson === 5) return exercises[currentItem - 1]();
+    const operations = { 1:task1, 2:task2, 3:task3, 7:task7, 8:task8, 9:renderMenus };
+    operations[currentItem]();
+    if (currentItem === 9) log("Побудовано два меню. Групи — Каталог, Роботи.");
+  });
+}
+function toArray(raw) {
+  const values = raw.split(",").map(value =&gt; value.trim());
+  if (values.some(value =&gt; value === "" || !Number.isFinite(Number(value)))) return null;
+  return values.map(Number);
+}
+for (const form of document.querySelectorAll(".inputs")) {
+  form.addEventListener("submit", event =&gt; {
+    event.preventDefault();
+    clearLog();
+    const x = Object.fromEntries(new FormData(form));
+    if (form.id === "registration") {
+      submitForm(x, user =&gt; log("Зареєстровано: " + user.name.trim()), message =&gt; log(message));
+      return;
+    }
+    if (currentItem === 4) {
+      if (!x.country.trim()) return log("Вкажіть країну");
+      log(getShippingMessage(x.country.trim(), +x.price, +x.fee));
+    } else if (currentItem === 5) {
+      log(makeTransaction(+x.amount, +x.unit, +x.balance));
+    } else {
+      const a = toArray(x.first);
+      const b = toArray(x.second);
+      if (!a || !b) return log("Перевірте числа та коми між ними");
+      log(makeArray(a, b, +x.limit));
+    }
+  });
+}
+runAll.addEventListener("click", () =&gt; { clearLog(); lesson5(); });
+document.querySelector("#empty-log").addEventListener("click", clearLog);
+window.addEventListener("hashchange", switchLesson);
+renderMenus();
+switchLesson();</code></pre></details>
+<details><summary>LR/index.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang="uk" id="top"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;ЛР №4–5 · JavaScript · Полиця читача&lt;/title&gt;
+  &lt;link rel="icon" href="../assets/mark.svg"&gt;
+  &lt;link rel="stylesheet" href="../appWEB/style.css"&gt;
+  &lt;link rel="stylesheet" href="../LR/work.css"&gt;
+  &lt;script defer src="../assets/nav.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../LR/js/lesson-4.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../LR/js/lesson-5.js"&gt;&lt;/script&gt;
+  &lt;script defer src="../LR/js/bench.js"&gt;&lt;/script&gt;
+  
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip"&gt;Перейти до змісту&lt;/a&gt;
+  &lt;header class="top wrap"&gt;
+    &lt;a class="brand" href="../index.html"&gt;Полиця читача&lt;/a&gt;
+    &lt;nav id="menu" aria-label="Головне меню"&gt;
+      &lt;a href="../index.html"&gt;Головна&lt;/a&gt;
+      &lt;a href="../appWEB/index.html"&gt;Каталог&lt;/a&gt;
+      &lt;a href="../LR7/index.html"&gt;Галерея&lt;/a&gt;
+      &lt;a href="../LR7/2-form.html"&gt;Відгук&lt;/a&gt;
+      &lt;a href="../appRECORD/index.html" aria-current="page"&gt;Звіти&lt;/a&gt;
+      &lt;a href="../INDEPENDENT/index.html"&gt;Резюме&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"&gt;
+      &lt;svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"&gt;&lt;path d="M3 6h18M3 12h18M3 18h18"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class="wrap " id="main"&gt;
+  &lt;span id="lab4" class="start-anchor"&gt;&lt;/span&gt;&lt;span id="lab5" class="start-anchor"&gt;&lt;/span&gt;
+  &lt;div class="lead"&gt;
+    &lt;div&gt;&lt;p class="eyebrow"&gt;Практикум · Варіант 2&lt;/p&gt;&lt;h1&gt;JavaScript&lt;/h1&gt;&lt;/div&gt;
+    &lt;nav class="tabs" aria-label="Лабораторні з JavaScript"&gt;
+      &lt;a href="#lab4" data-tab="lab4"&gt;№4 · Основи&lt;/a&gt;&lt;a href="#lab5" data-tab="lab5"&gt;№5 · Об’єкти&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div class="bench"&gt;
+    &lt;aside&gt;&lt;div class="task-list" aria-label="Завдання"&gt;&lt;/div&gt;
+      &lt;a href="../appRECORD/index.html#lab4" id="to-report" class="under"&gt;До звіту №4 →&lt;/a&gt;
+    &lt;/aside&gt;
+    &lt;div class="workspace"&gt;
+      &lt;section class="panel work"&gt;
+    &lt;article data-work="4" data-item="1" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 01 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Чверть години&lt;/h2&gt;&lt;p class="dim"&gt;Введіть час у форматі ГГ:ХХ, наприклад 13:24. Скрипт визначить чверть години за хвилинами.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="2" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 02 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;День тижня&lt;/h2&gt;&lt;p class="dim"&gt;Введіть число від 1 до 7. Конструкція switch вибере відповідний день тижня.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="3" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 03 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Перевірка логіна&lt;/h2&gt;&lt;p class="dim"&gt;Спробуйте тестову пару User1 і book123. Скрипт запитає логін і пароль в окремих вікнах.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="4" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 04 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Вартість доставки&lt;/h2&gt;&lt;p class="dim"&gt;Укажіть країну, ціну й доставку. Функція getShippingMessage додає обидві суми.&lt;/p&gt;
+      &lt;form class="inputs"&gt;&lt;label&gt;Країна&lt;input required type="text" name="country" value="Україна" &gt;&lt;/label&gt;&lt;label&gt;Ціна&lt;input required type="number" name="price" value="100" min="0" step="1"&gt;&lt;/label&gt;&lt;label&gt;Доставка&lt;input required type="number" name="fee" value="20" min="0" step="1"&gt;&lt;/label&gt;&lt;button&gt;Обчислити →&lt;/button&gt;&lt;/form&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="5" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 05 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Купівля дроїдів&lt;/h2&gt;&lt;p class="dim"&gt;Змініть суму кредитів, щоб перевірити обидві відповіді функції makeTransaction.&lt;/p&gt;
+      &lt;form class="inputs"&gt;&lt;label&gt;Кількість&lt;input required type="number" name="amount" value="3" min="1"&gt;&lt;/label&gt;&lt;label&gt;Ціна одного&lt;input required type="number" name="unit" value="100" min="0" step="1"&gt;&lt;/label&gt;&lt;label&gt;Кредити&lt;input required type="number" name="balance" value="200" min="0" step="1"&gt;&lt;/label&gt;&lt;button&gt;Обчислити →&lt;/button&gt;&lt;/form&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="6" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 06 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Об’єднання масивів&lt;/h2&gt;&lt;p class="dim"&gt;Введіть числа через кому. Функція makeArray об’єднає два масиви й обмежить довжину результату.&lt;/p&gt;
+      &lt;form class="inputs"&gt;&lt;label&gt;Масив А&lt;input required type="text" name="first" value="1, 2" &gt;&lt;/label&gt;&lt;label&gt;Масив Б&lt;input required type="text" name="second" value="3, 4" &gt;&lt;/label&gt;&lt;label&gt;Довжина&lt;input required type="number" name="limit" value="3" min="0" step="1"&gt;&lt;/label&gt;&lt;button&gt;Обчислити →&lt;/button&gt;&lt;/form&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="7" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 07 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Обробка масиву&lt;/h2&gt;&lt;p class="dim"&gt;Виберіть кількість випадкових чисел від 2 до 100. Знайдемо суму за парними індексами, максимум і мінімум за непарними індексами, потім відсортуємо масив.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="8" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 08 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Матриця 2 × 4&lt;/h2&gt;&lt;p class="dim"&gt;Створимо матрицю, знайдемо перший і останній елементи, вставимо число 25 після другого елемента.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="9" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 09 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Динамічне меню&lt;/h2&gt;&lt;p class="dim"&gt;Два меню побудовано з одного масиву. Розгорніть пункт, щоб побачити вкладені посилання.&lt;/p&gt;
+      &lt;div class="menus"&gt;&lt;h3&gt;Горизонтальне меню&lt;/h3&gt;&lt;div data-menu class="rowmenu"&gt;&lt;/div&gt;
+  &lt;h3&gt;Вертикальне меню&lt;/h3&gt;&lt;div data-menu&gt;&lt;/div&gt;&lt;/div&gt;&lt;button type="button" data-run&gt;Побудувати знову&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="4" data-item="10" hidden&gt;
+      &lt;p class="eyebrow"&gt;Завдання 10 · ЛР №4&lt;/p&gt;
+      &lt;h2&gt;Вхід до клубу&lt;/h2&gt;&lt;p class="dim"&gt;Навчальна форма перевіряє логін і пароль у каталозі. Введіть User1 і book123, потім спробуйте одну неправильну пару.&lt;/p&gt;
+      &lt;a class="button" href="../appWEB/index.html#login"&gt;До форми входу →&lt;/a&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="1" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 01 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Властивості об’єкта&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 8. Отримуємо назву й автора книжки, потім значення зарплати працівниці за динамічним ключем.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="2" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 02 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Методи об’єкта&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 9. Перетворюємо властивості товару на масив значень та створюємо об’єкт із пар ключа й значення.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="3" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 03 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Масив об’єктів&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 6. Виводимо імена, вік і групи п’яти студентів та змінюємо оцінку Олени з 75 на 85.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="4" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 04 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Деструктуризація&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 6, 9. Вибираємо дані користувача, дві назви з масиву книжок та ім’я директора з вкладеного об’єкта.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="5" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 05 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Функції зворотного виклику&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 9. Обчислюємо суму, різницю, добуток і частку чисел 8 і 2, а також квадрати 2, 3 та 4.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="6" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 06 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Стрілочні функції&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 7. Обчислюємо квадрати 5 та 8, формуємо привітання з іменем і без нього.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="7" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 07 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Стрілочні колбеки&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 4, 10. Виконуємо три дії над числами 5 і 3. Через дві секунди з’явиться додаткове повідомлення.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="8" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 08 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Методи масивів&lt;/h2&gt;&lt;p class="dim"&gt;Вправи 2, 6, 9. Збільшуємо ціни на 20% через map, перевіряємо наявність через some та об’єднуємо предмети за допомогою flatMap.&lt;/p&gt;
+      &lt;button type="button" data-run&gt;Виконати →&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article data-work="5" data-item="9" hidden&gt;
+      &lt;p class="eyebrow"&gt;Група 09 · ЛР №5&lt;/p&gt;
+      &lt;h2&gt;Реєстрація&lt;/h2&gt;&lt;p class="dim"&gt;Вправа 10. Перевіряємо два поля й викликаємо функцію успіху або помилки. Введіть навчальні дані.&lt;/p&gt;
+      &lt;form class="inputs" id="registration" novalidate autocomplete="off"&gt;
+    &lt;label&gt;Ім’я&lt;input name="name" required placeholder="Іван"&gt;&lt;/label&gt;
+    &lt;label&gt;Електронна пошта&lt;input type="email" name="email" required placeholder="reader@example.org"&gt;&lt;/label&gt;
+    &lt;button&gt;Реєстрація&lt;/button&gt;
+  &lt;/form&gt;
+    &lt;/article&gt;
+      &lt;button class="ghost" hidden type="button" id="run-all"&gt;Виконати всі вправи №5&lt;/button&gt;
+      &lt;/section&gt;
+      &lt;section class="terminal" aria-label="Вивід"&gt;
+        &lt;div&gt;&lt;h3&gt;Результат&lt;/h3&gt;&lt;button class="ghost" id="empty-log"&gt;Очистити&lt;/button&gt;&lt;/div&gt;
+        &lt;pre id="output" role="log" tabindex="0" aria-live="polite"&gt;&lt;/pre&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;footer class="wrap"&gt;&lt;span&gt;Ростислав Пастушенко · ІС-44 &lt;span class="sep"&gt;/&lt;/span&gt; КПІ ім. Ігоря Сікорського&lt;/span&gt;
+  &lt;a href="../appWEB/about.html"&gt;Про клуб&lt;/a&gt;&lt;a href="../appRECORD/index.html"&gt;Звіти №1–7&lt;/a&gt;&lt;a href="#top"&gt;Угору ↑&lt;/a&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<details><summary>LR/work.css</summary><pre><code>.tabs{display:flex;font-size:.94rem;font-weight:780;gap:4px;padding:4px;background:#e6eadf;border:1px solid #d5dacd;border-radius:12px}
+.tabs a{padding:10px 20px;text-decoration:none;border-radius:8px;white-space:nowrap}
+.tabs a[aria-current]{background:var(--ink);color:var(--white)}
+.tabs a:hover:not([aria-current]){background:var(--white)}
+.bench{display:grid;grid-template-columns:29% 1fr;align-items:start;gap:clamp(20px,3vw,42px)}
+.bench aside,.workspace,.work{min-width:0}
+.task-list{display:grid;gap:2px;margin-bottom:20px}
+.task-list button{display:flex;justify-content:flex-start;background:none;color:var(--ink);border:0;text-align:left;gap:16px;padding:12px;min-height:44px}
+.task-list button span{font-size:.77rem;letter-spacing:.03em;color:var(--accent)}
+.task-list button:hover{background:#edf0e7}
+.task-list button[aria-pressed=true]{background:#e2ebdc}
+#to-report{display:block;border-top:1px solid var(--line);padding:17px 12px}
+.work{position:relative;overflow:hidden}
+.work::before{content:"";width:64px;height:7px;position:absolute;inset:0 auto auto 0;background:var(--accent)}
+.work .dim{max-width:60ch;margin-bottom:24px}
+.work .inputs{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
+.inputs label{flex:1 1 124px}
+#registration label{flex-basis:186px}
+.inputs button{min-height:49px}
+#run-all{margin:12px 0 0 10px}
+.terminal{background:#123a33;color:#fffefa;margin-top:22px;border-radius:13px;padding:16px 26px 26px}
+.terminal&gt;div{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #45685d}
+.terminal h3{font:740 .95rem Manrope,sans-serif}
+.terminal h3:before{content:"&gt;_";font:700 .94rem monospace;color:#f8bf89;margin-right:10px}
+.terminal button{font-size:.78rem;color:#eff4e5;min-height:34px;border-color:#68837b;padding:6px 12px}
+.terminal button:hover{background:#265e4d}
+#output{font:15px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:106px;max-height:340px;overflow:auto;margin:20px 0 0;color:#e5efdb}
+#output:empty::before{content:"Тут з’явиться результат виконання.";color:#bbcdc3;font:500 .92rem Manrope,sans-serif}
+.menus h3{font-size:1.04rem}
+.menus [data-menu]{display:grid;gap:8px;margin-bottom:20px}
+.menus .rowmenu{grid-template-columns:1fr 1fr}
+.menus details{background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:.94rem;padding:10px 13px}
+.menus summary{cursor:pointer;font-weight:720}
+.menus a{display:block;margin-top:8px}
+@media(max-width:820px){
+  .bench{grid-template-columns:1fr;gap:6px}
+  .task-list{display:flex;overflow:auto;margin:0;padding:4px 2px 9px;gap:6px}
+  .task-list button{flex:none;padding:9px 12px;gap:9px;border:1px solid var(--line);font-size:.86rem}
+  #to-report{border:0;padding:5px 0 12px;font-size:.86rem}
+  .terminal{padding:16px 18px 22px}
+  .tabs{font-size:.86rem}
+  .tabs a{padding:10px 13px}
+  .work h2{font-size:1.46rem}
+  .work .dim{font-size:.92rem}
+  .work .inputs label{flex-basis:100%}
+  #run-all{margin:10px 0 0}
+  .menus details{font-size:.82rem;padding:9px}
+}
+
+.start-anchor{position:absolute;top:0;width:1px;height:1px;left:0}</code></pre></details>
+      </div>
+    </section>
+    <section class="end">
+      <h2>Висновки</h2><p>Для зміни ціни я повертаю з map новий об’єкт і зберігаю вихідний. Колбек дозволяє змінювати дію без дублювання логіки перевірки, наприклад під час реєстрації.</p>
+      <div class="flow"><a href="../index.html#labs">← Усі роботи</a>
+      <a href="../appRECORD/lab6.html">До роботи №6 →</a></div>
+    </section>
+  </article>
+</div>
+  </main>
+  <footer class="wrap"><span>Ростислав Пастушенко · ІС-44 <span class="sep">/</span> КПІ ім. Ігоря Сікорського</span>
+  <a href="../appWEB/about.html">Про клуб</a><a href="../appRECORD/index.html">Звіти №1–7</a><a href="#top">Угору ↑</a></footer>
+</body>
+</html>

@@ -1,2 +1,159 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript</title><link rel="stylesheet" href="../appWEB/style.css"></head><body><main><h1>Лабораторні 4–5</h1><p>Варіант 2. Результати відображаються на сторінці та в Console.</p><h2>ЛР 4</h2><button onclick="task1()">Завдання 1</button> <button onclick="task2()">Завдання 2</button> <button onclick="task3()">Завдання 3</button> <button onclick="log(getShippingMessage('Україна',100,20))">Завдання 4</button> <button onclick="log(makeTransaction(3,100,200));log(makeTransaction(3,100,400))">Завдання 5</button> <button onclick="log(makeArray([1,2],[3,4],3))">Завдання 6</button> <button onclick="task7()">Завдання 7</button> <button onclick="task8()">Завдання 8</button> <button onclick="renderMenus()">Завдання 9</button> <h3>Горизонтальне меню</h3><div data-menu style="display:flex;gap:2rem"></div><h3>Вертикальне меню</h3><div data-menu></div><h2>ЛР 5</h2><button onclick="lesson5()">Виконати вправи</button><form id="registration"><label>Ім’я <input name="name"></label><label>Email <input name="email" type="email"></label><button>Реєстрація</button></form><button onclick="document.querySelector('#output').textContent=''">Очистити</button><pre id="output"></pre><a href="../index.html">До проєкту</a></main><script>function log(value){console.log(value);document.querySelector("#output").textContent+=(typeof value==="string"?value:JSON.stringify(value,null,2))+"\n";}</script><script src="js/lesson-4.js"></script><script src="js/lesson-5.js"></script><script>renderMenus();document.querySelector("#registration").addEventListener("submit",e=>{e.preventDefault();const user=Object.fromEntries(new FormData(e.target));submitForm(user,u=>log("Зареєстровано: "+u.name),m=>log(m));});</script></body></html>
+<html lang="uk" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛР №4–5 · JavaScript · Полиця читача</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../appWEB/style.css">
+  <link rel="stylesheet" href="../LR/work.css">
+  <script defer src="../assets/nav.js"></script>
+  <script defer src="../LR/js/lesson-4.js"></script>
+  <script defer src="../LR/js/lesson-5.js"></script>
+  <script defer src="../LR/js/bench.js"></script>
+  
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до змісту</a>
+  <header class="top wrap">
+    <a class="brand" href="../index.html">Полиця читача</a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="../index.html">Головна</a>
+      <a href="../appWEB/index.html">Каталог</a>
+      <a href="../LR7/index.html">Галерея</a>
+      <a href="../LR7/2-form.html">Відгук</a>
+      <a href="../appRECORD/index.html" aria-current="page">Звіти</a>
+      <a href="../INDEPENDENT/index.html">Резюме</a>
+    </nav>
+    
+    <button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+  <main class="wrap " id="main">
+  <span id="lab4" class="start-anchor"></span><span id="lab5" class="start-anchor"></span>
+  <div class="lead">
+    <div><p class="eyebrow">Практикум · Варіант 2</p><h1>JavaScript</h1></div>
+    <nav class="tabs" aria-label="Лабораторні з JavaScript">
+      <a href="#lab4" data-tab="lab4">№4 · Основи</a><a href="#lab5" data-tab="lab5">№5 · Об’єкти</a>
+    </nav>
+  </div>
+  <div class="bench">
+    <aside><div class="task-list" aria-label="Завдання"></div>
+      <a href="../appRECORD/index.html#lab4" id="to-report" class="under">До звіту №4 →</a>
+    </aside>
+    <div class="workspace">
+      <section class="panel work">
+    <article data-work="4" data-item="1" hidden>
+      <p class="eyebrow">Завдання 01 · ЛР №4</p>
+      <h2>Чверть години</h2><p class="dim">Введіть час у форматі ГГ:ХХ, наприклад 13:24. Скрипт визначить чверть години за хвилинами.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="4" data-item="2" hidden>
+      <p class="eyebrow">Завдання 02 · ЛР №4</p>
+      <h2>День тижня</h2><p class="dim">Введіть число від 1 до 7. Конструкція switch вибере відповідний день тижня.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="4" data-item="3" hidden>
+      <p class="eyebrow">Завдання 03 · ЛР №4</p>
+      <h2>Перевірка логіна</h2><p class="dim">Спробуйте тестову пару User1 і book123. Скрипт запитає логін і пароль в окремих вікнах.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="4" data-item="4" hidden>
+      <p class="eyebrow">Завдання 04 · ЛР №4</p>
+      <h2>Вартість доставки</h2><p class="dim">Укажіть країну, ціну й доставку. Функція getShippingMessage додає обидві суми.</p>
+      <form class="inputs"><label>Країна<input required type="text" name="country" value="Україна" ></label><label>Ціна<input required type="number" name="price" value="100" min="0" step="1"></label><label>Доставка<input required type="number" name="fee" value="20" min="0" step="1"></label><button>Обчислити →</button></form>
+    </article>
+    <article data-work="4" data-item="5" hidden>
+      <p class="eyebrow">Завдання 05 · ЛР №4</p>
+      <h2>Купівля дроїдів</h2><p class="dim">Змініть суму кредитів, щоб перевірити обидві відповіді функції makeTransaction.</p>
+      <form class="inputs"><label>Кількість<input required type="number" name="amount" value="3" min="1"></label><label>Ціна одного<input required type="number" name="unit" value="100" min="0" step="1"></label><label>Кредити<input required type="number" name="balance" value="200" min="0" step="1"></label><button>Обчислити →</button></form>
+    </article>
+    <article data-work="4" data-item="6" hidden>
+      <p class="eyebrow">Завдання 06 · ЛР №4</p>
+      <h2>Об’єднання масивів</h2><p class="dim">Введіть числа через кому. Функція makeArray об’єднає два масиви й обмежить довжину результату.</p>
+      <form class="inputs"><label>Масив А<input required type="text" name="first" value="1, 2" ></label><label>Масив Б<input required type="text" name="second" value="3, 4" ></label><label>Довжина<input required type="number" name="limit" value="3" min="0" step="1"></label><button>Обчислити →</button></form>
+    </article>
+    <article data-work="4" data-item="7" hidden>
+      <p class="eyebrow">Завдання 07 · ЛР №4</p>
+      <h2>Обробка масиву</h2><p class="dim">Виберіть кількість випадкових чисел від 2 до 100. Знайдемо суму за парними індексами, максимум і мінімум за непарними індексами, потім відсортуємо масив.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="4" data-item="8" hidden>
+      <p class="eyebrow">Завдання 08 · ЛР №4</p>
+      <h2>Матриця 2 × 4</h2><p class="dim">Створимо матрицю, знайдемо перший і останній елементи, вставимо число 25 після другого елемента.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="4" data-item="9" hidden>
+      <p class="eyebrow">Завдання 09 · ЛР №4</p>
+      <h2>Динамічне меню</h2><p class="dim">Два меню побудовано з одного масиву. Розгорніть пункт, щоб побачити вкладені посилання.</p>
+      <div class="menus"><h3>Горизонтальне меню</h3><div data-menu class="rowmenu"></div>
+  <h3>Вертикальне меню</h3><div data-menu></div></div><button type="button" data-run>Побудувати знову</button>
+    </article>
+    <article data-work="4" data-item="10" hidden>
+      <p class="eyebrow">Завдання 10 · ЛР №4</p>
+      <h2>Вхід до клубу</h2><p class="dim">Навчальна форма перевіряє логін і пароль у каталозі. Введіть User1 і book123, потім спробуйте одну неправильну пару.</p>
+      <a class="button" href="../appWEB/index.html#login">До форми входу →</a>
+    </article>
+    <article data-work="5" data-item="1" hidden>
+      <p class="eyebrow">Група 01 · ЛР №5</p>
+      <h2>Властивості об’єкта</h2><p class="dim">Вправи 2, 8. Отримуємо назву й автора книжки, потім значення зарплати працівниці за динамічним ключем.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="5" data-item="2" hidden>
+      <p class="eyebrow">Група 02 · ЛР №5</p>
+      <h2>Методи об’єкта</h2><p class="dim">Вправи 2, 9. Перетворюємо властивості товару на масив значень та створюємо об’єкт із пар ключа й значення.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="5" data-item="3" hidden>
+      <p class="eyebrow">Група 03 · ЛР №5</p>
+      <h2>Масив об’єктів</h2><p class="dim">Вправи 2, 6. Виводимо імена, вік і групи п’яти студентів та змінюємо оцінку Олени з 75 на 85.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="5" data-item="4" hidden>
+      <p class="eyebrow">Група 04 · ЛР №5</p>
+      <h2>Деструктуризація</h2><p class="dim">Вправи 2, 6, 9. Вибираємо дані користувача, дві назви з масиву книжок та ім’я директора з вкладеного об’єкта.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="5" data-item="5" hidden>
+      <p class="eyebrow">Група 05 · ЛР №5</p>
+      <h2>Функції зворотного виклику</h2><p class="dim">Вправи 2, 9. Обчислюємо суму, різницю, добуток і частку чисел 8 і 2, а також квадрати 2, 3 та 4.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="5" data-item="6" hidden>
+      <p class="eyebrow">Група 06 · ЛР №5</p>
+      <h2>Стрілочні функції</h2><p class="dim">Вправи 2, 7. Обчислюємо квадрати 5 та 8, формуємо привітання з іменем і без нього.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="5" data-item="7" hidden>
+      <p class="eyebrow">Група 07 · ЛР №5</p>
+      <h2>Стрілочні колбеки</h2><p class="dim">Вправи 2, 4, 10. Виконуємо три дії над числами 5 і 3. Через дві секунди з’явиться додаткове повідомлення.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="5" data-item="8" hidden>
+      <p class="eyebrow">Група 08 · ЛР №5</p>
+      <h2>Методи масивів</h2><p class="dim">Вправи 2, 6, 9. Збільшуємо ціни на 20% через map, перевіряємо наявність через some та об’єднуємо предмети за допомогою flatMap.</p>
+      <button type="button" data-run>Виконати →</button>
+    </article>
+    <article data-work="5" data-item="9" hidden>
+      <p class="eyebrow">Група 09 · ЛР №5</p>
+      <h2>Реєстрація</h2><p class="dim">Вправа 10. Перевіряємо два поля й викликаємо функцію успіху або помилки. Введіть навчальні дані.</p>
+      <form class="inputs" id="registration" novalidate autocomplete="off">
+    <label>Ім’я<input name="name" required placeholder="Іван"></label>
+    <label>Електронна пошта<input type="email" name="email" required placeholder="reader@example.org"></label>
+    <button>Реєстрація</button>
+  </form>
+    </article>
+      <button class="ghost" hidden type="button" id="run-all">Виконати всі вправи №5</button>
+      </section>
+      <section class="terminal" aria-label="Вивід">
+        <div><h3>Результат</h3><button class="ghost" id="empty-log">Очистити</button></div>
+        <pre id="output" role="log" tabindex="0" aria-live="polite"></pre>
+      </section>
+    </div>
+  </div>
+  </main>
+  <footer class="wrap"><span>Ростислав Пастушенко · ІС-44 <span class="sep">/</span> КПІ ім. Ігоря Сікорського</span>
+  <a href="../appWEB/about.html">Про клуб</a><a href="../appRECORD/index.html">Звіти №1–7</a><a href="#top">Угору ↑</a></footer>
+</body>
+</html>

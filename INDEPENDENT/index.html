@@ -1,2 +1,66 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Самостійні роботи</title><link rel="stylesheet" href="../appWEB/style.css"></head><body><main><h1>Самостійні роботи</h1><h2>Резюме</h2><article class="card"><h3>Ростислав Пастушенко</h3><p>Студент ІС-44, КПІ, ФІОТ</p><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li></ul></article><h2>Самостійна робота №1</h2><p>Окремий протокол не надано.</p><a href="../index.html">До проєкту</a></main></body></html>
+<html lang="uk" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резюме · Ростислав Пастушенко · Полиця читача</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../appWEB/style.css">
+  <script defer src="../assets/nav.js"></script>
+  
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до змісту</a>
+  <header class="top wrap">
+    <a class="brand" href="../index.html">Полиця читача</a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="../index.html">Головна</a>
+      <a href="../appWEB/index.html">Каталог</a>
+      <a href="../LR7/index.html">Галерея</a>
+      <a href="../LR7/2-form.html">Відгук</a>
+      <a href="../appRECORD/index.html">Звіти</a>
+      <a href="../INDEPENDENT/index.html" aria-current="page">Резюме</a>
+    </nav>
+    
+    <button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+  <main class="wrap " id="main">
+  <article>
+    <header class="spread">
+      <div>
+        <p class="eyebrow">Резюме · ІС-44</p>
+        <h1>Ростислав<br>Пастушенко</h1>
+        <p class="dim">Студент факультету інформатики та обчислювальної техніки КПІ ім. Ігоря Сікорського. Вивчаю фронтенд на прикладі студентського книжкового клубу.</p>
+        <div class="flow"><a class="button" href="../appWEB/index.html">Мій проєкт →</a><a class="under" href="https://github.com/m1mik1/IC-44-Frontend-Pastushenko">Код на GitHub ↗</a></div>
+      </div>
+      <img src="../assets/tini.webp" alt="Смереки на тлі туманних карпатських хребтів" width="720" height="480">
+    </header>
+    <div class="half">
+      <section class="panel">
+        <p class="eyebrow">Практичні навички</p>
+        <h2>Технології</h2>
+        <dl class="skills">
+          <div><dt>HTML</dt><dd>Семантична розмітка, форми та таблиці.</dd></div>
+          <div><dt>CSS</dt><dd>Адаптивна верстка, Flexbox і Grid.</dd></div>
+          <div><dt>JavaScript</dt><dd>DOM, обробники подій і локальне сховище.</dd></div>
+          <div><dt>Git</dt><dd>Версії проєкту й публікація через GitHub Pages.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <p class="eyebrow">Вибрані роботи</p>
+        <div class="portfolio">
+          <a href="../appRECORD/layout.html"><img src="../assets/lisova-small.webp" alt="Місяць і вербові гілки над лісовим озером" width="720" height="480">Порівняння макетів</a>
+          <a href="../LR/index.html#lab5"><img src="../assets/perehresni-small.webp" alt="Дві звивисті стежки крізь пагорби" width="720" height="480">Практикум JavaScript</a>
+          <a href="../LR7/index.html"><img src="../assets/tyhrolovy-small.webp" alt="Тигр серед густих заростей тайги" width="720" height="480">Галерея ілюстрацій</a>
+          <a href="../appRECORD/index.html#lab2"><img src="../assets/intermezzo-small.webp" alt="Сонце над хвилями золотого збіжжя" width="720" height="480">Звіт про оформлення сторінок</a>
+        </div>
+      </section>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap"><span>Ростислав Пастушенко · ІС-44 <span class="sep">/</span> КПІ ім. Ігоря Сікорського</span>
+  <a href="../appWEB/about.html">Про клуб</a><a href="../appRECORD/index.html">Звіти №1–7</a><a href="#top">Угору ↑</a></footer>
+</body>
+</html>
