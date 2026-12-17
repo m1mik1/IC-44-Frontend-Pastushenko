@@ -1,2 +1,144 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Полиця читача</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">Полиця читача</a><button class="burger" aria-label="Меню" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav><a href="index.html">Каталог</a><a href="about.html">Про застосунок</a><a href="../LR/index.html">JS</a><a href="../index.html">До проєкту</a></nav></header><main><h1>Полиця читача</h1><p>Каталог студентського книжкового клубу</p><div class="cards"><article class="card"><img src="book0.png" width="180" alt="Обкладинка Місто"><h3>Місто</h3><p>Валер’ян Підмогильний</p></article><article class="card"><img src="book1.png" width="180" alt="Обкладинка Тигролови"><h3>Тигролови</h3><p>Іван Багряний</p></article><article class="card"><img src="book2.png" width="180" alt="Обкладинка Лісова пісня"><h3>Лісова пісня</h3><p>Леся Українка</p></article></div><h2 id="catalog">Каталог</h2><table><caption>Доступні примірники</caption><thead><tr><th>Назва</th><th>Автор</th><th>Кількість</th></tr></thead><tbody><tr><td>Місто</td><td>Валер’ян Підмогильний</td><td>1</td></tr><tr><td>Тигролови</td><td>Іван Багряний</td><td>2</td></tr><tr><td>Лісова пісня</td><td>Леся Українка</td><td>3</td></tr></tbody></table><h2>Правила клубу</h2><ul><li>Читання до 14 днів<ul><li>Повернення в читальну залу</li></ul></li><li>Дбайливе ставлення до книжок</li></ul><ol><li>Перегляньте каталог</li><li>Виберіть книгу</li><li>Надішліть запит</li></ol><form action="request.html" method="get"><label>Книга <select name="book"><option>Місто</option><option>Тигролови</option><option>Лісова пісня</option></select></label><button>Переглянути запит</button></form><form id="login"><h2>Авторизація</h2><label>Логін <input required name="user"></label><label>Пароль <input required type="password" name="password" minlength="6"></label><button>Увійти</button><output id="status"></output></form></main><footer>Студентський книжковий клуб · 2026</footer><script>document.querySelector("#login").addEventListener("submit",e=>{e.preventDefault();const data=new FormData(e.target);document.querySelector("#status").textContent=data.get("user")==="User1"&&data.get("password")==="book123"?"Вхід успішний (демо)":"Невірні дані";});</script></body></html>
+<html lang="uk" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог · Полиця читача</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shelf.css">
+  <script defer src="js/books.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/catalog.js"></script>
+  <script defer src="../assets/nav.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до змісту</a>
+  <header class="top wrap">
+    <a class="brand" href="../index.html">Полиця читача</a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="../index.html">Головна</a>
+      <a href="../appWEB/index.html" aria-current="page">Каталог</a>
+      <a href="../LR7/index.html">Галерея</a>
+      <a href="../LR7/2-form.html">Відгук</a>
+      <a href="../appRECORD/index.html">Звіти</a>
+      <a href="../INDEPENDENT/index.html">Резюме</a>
+    </nav>
+    <button id="openCart" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 1 1 8 0v4"/>
+      </svg>
+      Кошик <span id="counter">0</span>
+    </button>
+    <button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap">
+    <div class="lead catalog-lead">
+      <div>
+        <p class="eyebrow">Студентський книжковий клуб</p>
+        <h1>Книжкова полиця</h1>
+        <nav class="tools" aria-label="Сервіси клубу">
+          <a href="#availability">Наявність</a><a href="#quick">Запит</a><a href="#rules">Правила</a><a href="#login">Вхід</a><a href="about.html">Про клуб</a>
+        </nav>
+      </div>
+      <label class="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" id="search" placeholder="Назва або автор" aria-label="Пошук за назвою або автором">
+      </label>
+    </div>
+    <section id="catalog" aria-label="Каталог книжок"></section>
+    <p id="empty" hidden>Такої книжки немає. Спробуйте іншу назву або прізвище автора.</p>
+    <div class="pager">
+      <span class="dim" id="range" role="status"></span>
+      <nav id="pages" aria-label="Сторінки каталогу"></nav>
+    </div>
+    <section id="availability">
+      <div>
+        <p class="eyebrow">Читальна зала · ЛР №1</p>
+        <h2>Наявність книжок</h2>
+        <table class="stock">
+          <caption>Кількість примірників у фонді клубу</caption>
+          <thead><tr><th scope="col">Назва</th><th scope="col">Автор</th><th scope="col">К-сть</th></tr></thead>
+          <tbody>
+            <tr><td><a href="?title=misto">Місто</a></td><td>Валер’ян Підмогильний</td><td>1</td></tr>
+            <tr><td><a href="?title=tyhrolovy">Тигролови</a></td><td>Іван Багряний</td><td>2</td></tr>
+            <tr><td><a href="?title=lisova">Лісова пісня</a></td><td>Леся Українка</td><td>3</td></tr>
+            <tr><td><a href="?title=intermezzo">Intermezzo</a></td><td>Михайло Коцюбинський</td><td>2</td></tr>
+            <tr><td><a href="?title=perehresni">Перехресні стежки</a></td><td>Іван Франко</td><td>1</td></tr>
+            <tr><td><a href="?title=tini">Тіні забутих предків</a></td><td>Михайло Коцюбинський</td><td>3</td></tr>
+            <tr><td><a href="?title=more">На камені</a></td><td>Михайло Коцюбинський</td><td>2</td></tr>
+            <tr><td><a href="?title=kaidashi">Кайдашева сім’я</a></td><td>Іван Нечуй-Левицький</td><td>2</td></tr>
+            <tr><td><a href="?title=zemlia">Земля</a></td><td>Ольга Кобилянська</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <div class="panel" id="rules">
+          <h3>Правила клубу</h3>
+          <ul>
+            <li>Книжку можна взяти на 14 днів.
+              <ul><li>Поверніть її до читальної зали.</li></ul>
+            </li>
+            <li>Бережіть сторінки. Для нотаток використовуйте закладки.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="stack">
+        <article class="panel inset" id="quick">
+          <p class="eyebrow">Запит на одну книжку</p>
+          <h3>Як узяти видання</h3>
+          <ol><li>Знайдіть назву в таблиці.</li><li>Виберіть її у формі нижче.</li><li>Покажіть запит у читальній залі.</li></ol>
+          <form action="request.html" method="get">
+            <label>Книжка
+            <select name="book">
+              <option>Місто</option>
+              <option>Тигролови</option>
+              <option>Лісова пісня</option>
+              <option>Intermezzo</option>
+              <option>Перехресні стежки</option>
+              <option>Тіні забутих предків</option>
+              <option>На камені</option>
+              <option>Кайдашева сім’я</option>
+              <option>Земля</option>
+            </select></label>
+            <button type="submit">Переглянути запит →</button>
+          </form>
+        </article>
+        <form class="panel fieldstack" id="login" autocomplete="off">
+          <div><p class="eyebrow">ЛР №4 · Вправа 10</p><h3>Вхід до клубу</h3>
+            <p class="dim">Навчальна форма. Для перевірки введіть <b>User1</b> і <b>book123</b>.</p></div>
+          <label>Логін<input required name="user" autocomplete="off" placeholder="User1"></label>
+          <label>Пароль<input required type="password" name="password" minlength="6" autocomplete="off" placeholder="Мінімум 6 символів"></label>
+          <button type="submit">Увійти</button>
+          <output id="status" role="status"></output>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="bookDialog" aria-labelledby="bookName">
+    <button class="dismiss" aria-label="Закрити" data-close>×</button>
+    <div id="bookInfo"></div>
+  </dialog>
+  <dialog id="cartDialog" aria-labelledby="cartTitle">
+    <button class="dismiss" aria-label="Закрити" data-close>×</button>
+    <p class="eyebrow">Запит на 14 днів</p>
+    <h2 id="cartTitle">Кошик</h2>
+    <ul id="cartList"></ul>
+    <p id="cartSummary" aria-live="polite"></p>
+    <div class="flow">
+      <button id="saveRequest">Сформувати запит</button>
+      <button class="ghost" id="clearCart">Очистити</button>
+    </div>
+    <div id="request" hidden></div>
+  </dialog>
+  <output id="message" role="status"></output>
+  <footer class="wrap">
+    <a href="../index.html">← До робіт</a>
+    <a href="../appRECORD/lab6.html">Звіт №6</a><a href="../appRECORD/lab7.html">Звіт №7</a>
+    <a href="#top">Угору ↑</a>
+  </footer>
+</body>
+</html>

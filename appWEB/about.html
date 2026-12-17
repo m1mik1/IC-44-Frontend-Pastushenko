@@ -1,2 +1,61 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Опис</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">Полиця читача</a><button class="burger" aria-label="Меню" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav><a href="index.html">Каталог</a><a href="about.html">Про застосунок</a><a href="../LR/index.html">JS</a><a href="../index.html">До проєкту</a></nav></header><main><h1>Предметна область</h1><p>Клуб надає студентам доступ до спільної полиці. Користувач переглядає доступні видання та формує запит.</p><h2>Бізнес-логіка</h2><ol><li>Відкрити каталог</li><li>Звірити наявність</li><li>Вибрати видання і переглянути запит</li></ol><h2>Функціональні вимоги</h2><ul><li>Каталог та вибір книги</li><li>Попередній перегляд запиту</li><li>Демонстраційна авторизація</li></ul><h2>Нефункціональні вимоги</h2><ul><li>Адаптивність</li><li>Клавіатурний доступ</li><li>Локальна робота без сервера</li></ul><p>Прототип має статичні дані; видача та збереження запитів потребують серверної частини.</p></main></body></html>
+<html lang="uk" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Про клуб · Полиця читача</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../appWEB/style.css">
+  <script defer src="../assets/nav.js"></script>
+  
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до змісту</a>
+  <header class="top wrap">
+    <a class="brand" href="../index.html">Полиця читача</a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="../index.html">Головна</a>
+      <a href="../appWEB/index.html" aria-current="page">Каталог</a>
+      <a href="../LR7/index.html">Галерея</a>
+      <a href="../LR7/2-form.html">Відгук</a>
+      <a href="../appRECORD/index.html">Звіти</a>
+      <a href="../INDEPENDENT/index.html">Резюме</a>
+    </nav>
+    
+    <button class="burger ghost" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+  <main class="wrap " id="main">
+  <section class="spread">
+    <div><p class="eyebrow">Про застосунок · ЛР №1</p>
+      <h1>Спільна полиця</h1>
+      <p class="dim">«Полиця читача» — студентський книжковий клуб. Тут можна погортати добірку української літератури й підготувати список книжок, які хочеться взяти додому.</p>
+      <div class="flow"><a class="button" href="index.html">Переглянути каталог →</a><a class="under" href="index.html#rules">Правила клубу</a></div>
+    </div><img src="../assets/kaidashi-small.webp" alt="Дозрілі груші на гілках саду" width="720" height="480">
+  </section>
+  <div class="half">
+    <section class="panel">
+      <p class="eyebrow">Предметна область</p>
+      <h2>Як працює клуб</h2>
+      <ol><li>Читач шукає книжку за назвою чи прізвищем автора.</li>
+      <li>Відкриває опис, звіряє кількість примірників і додає потрібні видання до кошика.</li>
+      <li>Формує запит і показує його в читальній залі. Для однієї книжки є <a href="index.html#quick">коротка форма</a>.</li></ol>
+      <p class="band">Це навчальний прототип. Він не бронює примірники й не передає запити на сервер.</p>
+      <a href="../appRECORD/index.html#lab1" class="under">До першого звіту →</a>
+    </section>
+    <section class="panel inset">
+      <p class="eyebrow">Бізнес-логіка</p>
+      <h2>Вимоги до застосунку</h2>
+      <p><b>Функціональні</b></p>
+      <ul><li>Пошук за назвою та автором, три картки на сторінці.</li><li>Кількість у кошику обмежена фондом клубу.</li>
+      <li>Попередній перегляд запиту на 14 днів, демонстраційний вхід і відгук про ілюстрації.</li></ul>
+      <p class="captionline"><b>Нефункціональні</b></p>
+      <ul><li>Адаптивна верстка та керування з клавіатури.</li><li>Локальні ілюстрації й шрифти. Кошик та чернетка відгуку зберігаються у браузері.</li></ul>
+    </section>
+  </div>
+  </main>
+  <footer class="wrap"><span>Ростислав Пастушенко · ІС-44 <span class="sep">/</span> КПІ ім. Ігоря Сікорського</span>
+  <a href="../appWEB/about.html">Про клуб</a><a href="../appRECORD/index.html">Звіти №1–7</a><a href="#top">Угору ↑</a></footer>
+</body>
+</html>
