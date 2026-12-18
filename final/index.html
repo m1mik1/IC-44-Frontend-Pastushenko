@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163c34">
+  <meta name="description" content="Добірка української класики. Знайдіть книжки, збережіть улюблені видання й складіть власний план читання.">
+  <title>Полиця читача · Книжковий клуб</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./books.css">
+  <link rel="stylesheet" href="./club.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#books" title="До каталогу">Полиця читача</a>
+    <nav aria-label="Розділи">
+      <a href="#books">Каталог</a>
+      <a href="#saved">Обране <span id="savedCount"></span></a>
+      <a href="#art">Галерея</a>
+    </nav>
+    <button disabled id="openCart" aria-haspopup="dialog">
+      <svg width="19" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 1 1 8 0v4"/>
+      </svg>Кошик <span id="counter">0</span>
+    </button>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <div><p class="eyebrow">Студентський книжковий клуб</p>
+        <h1 id="heading">Книжкова полиця</h1>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <input disabled type="search" id="search" placeholder="Назва або автор" aria-label="Пошук за назвою або автором">
+        </label>
+        <select disabled id="genre" aria-label="Жанр"><option value="">Усі жанри</option></select>
+      </div>
+    </div>
+    <noscript>Щоб переглянути каталог, увімкніть JavaScript.</noscript>
+    <p id="loading" role="status">Завантажуємо книжки…</p>
+    <script>
+      if (location.protocol === "file:") {
+        document.querySelector("#loading").textContent = "Для локального перегляду запустіть HTTP-сервер за інструкцією в README або відкрийте проєкт на GitHub Pages.";
+      }
+    </script>
+    <div id="failure" hidden>
+      <h2>Каталог тимчасово недоступний</h2>
+      <p>Перевірте з’єднання та спробуйте завантажити книжки ще раз.</p>
+      <button id="retry">Спробувати ще раз</button>
+    </div>
+    <section id="catalog" aria-label="Каталог книжок" aria-busy="true"></section>
+    <div id="empty" hidden><h2>Нічого не знайдено</h2><p class="dim"></p><button id="reset">Скинути фільтри</button></div>
+    <div class="pager" hidden>
+      <span class="dim" id="range" role="status"></span>
+      <nav id="pages" aria-label="Сторінки"></nav>
+    </div>
+  </main>
+  <dialog id="bookDialog" aria-labelledby="bookName">
+    <button class="dismiss" aria-label="Закрити" data-close>×</button>
+    <div id="bookInfo"></div>
+  </dialog>
+  <dialog id="artDialog" aria-label="Ілюстрації">
+    <button class="dismiss" aria-label="Закрити" data-close>×</button>
+    <figure><img id="large" alt=""><figcaption>
+      <button class="ghost" id="previous" aria-label="Попередня ілюстрація">←</button>
+      <span id="artName" aria-live="polite"></span>
+      <button class="ghost" id="next" aria-label="Наступна ілюстрація">→</button>
+    </figcaption></figure>
+  </dialog>
+  <dialog id="cartDialog" aria-labelledby="cartTitle">
+    <button class="dismiss" aria-label="Закрити" data-close>×</button>
+    <p class="eyebrow">Читальна зала · до 14 днів</p>
+    <h2 id="cartTitle">Кошик</h2>
+    <ul id="cartList"></ul>
+    <p id="cartSummary" aria-live="polite"></p>
+    <section id="planner" aria-label="План читання" hidden>
+      <div class="planTop">
+        <h3>План читання</h3>
+        <select id="days" aria-label="Тривалість читання"></select>
+      </div>
+      <p id="pace" aria-live="polite"></p>
+      <details id="dayPlan">
+        <summary>Розклад за днями</summary>
+        <ol id="schedule"></ol>
+      </details>
+    </section>
+    <div class="flow">
+      <button id="saveRequest">Сформувати список</button>
+      <button class="ghost" id="clearCart">Очистити</button>
+    </div>
+    <div id="request" hidden>
+      <b>Список для читальної зали</b>
+      <p id="items"></p>
+      <p class="dim">Це чернетка для читальної зали. Книжки не заброньовано.</p>
+      <button id="download" class="ghost">Список і план у TXT ↓</button>
+    </div>
+  </dialog>
+  <output id="message" role="status"></output>
+  <footer class="wrap">
+    <span>Полиця читача · 2026</span>
+    <span>Книжки на 14 днів · Видача в читальній залі</span>
+    <a href="../index.html">← Усі роботи за семестр</a>
+  </footer>
+</body>
+</html>
