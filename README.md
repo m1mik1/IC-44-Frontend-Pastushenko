@@ -5,6 +5,14 @@
 
 [Відкрити проєкт](https://m1mik1.github.io/IC-44-Frontend-Pastushenko/) · [Книжковий клуб](https://m1mik1.github.io/IC-44-Frontend-Pastushenko/appWEB/index.html) · [Звіти](https://m1mik1.github.io/IC-44-Frontend-Pastushenko/appRECORD/index.html)
 
+## Індивідуальний заліковий проєкт · HTML + CSS + JavaScript
+
+[Жива сторінка](https://m1mik1.github.io/IC-44-Frontend-Pastushenko/final/) · [Код та інструкція](final/)
+
+У каталозі можна знайти твір за назвою або автором, відкласти книжки, скласти план читання на 1–14 днів і завантажити його разом зі списком для читальної зали.
+
+## Лабораторні роботи
+
 | № | Звіт | Практична частина |
 |---|---|---|
 | 1 | [Структура HTML-документа](https://m1mik1.github.io/IC-44-Frontend-Pastushenko/appRECORD/index.html#lab1) | [Таблиця й форма](https://m1mik1.github.io/IC-44-Frontend-Pastushenko/appWEB/index.html#availability) |
